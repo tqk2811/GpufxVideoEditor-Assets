@@ -1,0 +1,41 @@
+{
+  "name": "Âm bản phim",
+  "description": "Âm bản phim quét: màu đảo ngược trên lớp nền cam, hạt phim và mép phim có lỗ răng cưa.",
+  "tags": [
+    "âm bản",
+    "phim",
+    "film",
+    "negative",
+    "cổ điển"
+  ],
+  "params": {
+    "mode": {
+      "label": "Kiểu",
+      "description": "color: phim màu trên lớp nền cam; bw: phim đen trắng trên nền xám"
+    },
+    "mask": {
+      "label": "Màu nền phim",
+      "description": "Màu lớp nền của phim (kiểu color)"
+    },
+    "strength": {
+      "label": "Mức độ",
+      "description": "Mức độ: 0 là ảnh gốc, 1 là âm bản đầy đủ"
+    },
+    "grain": {
+      "label": "Hạt phim",
+      "description": "Độ hạt của phim"
+    },
+    "border": {
+      "label": "Viền phim",
+      "description": "Hiện mép phim có lỗ răng cưa ở trên và dưới"
+    },
+    "border_size": {
+      "label": "Cỡ viền",
+      "description": "Chiều cao mỗi mép phim, phần của chiều cao khung"
+    },
+    "hole_speed": {
+      "label": "Tốc độ lỗ phim",
+      "description": "Số lỗ phim trôi qua mỗi giây (0 = đứng yên)"
+    }
+  }
+}

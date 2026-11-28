@@ -1,0 +1,80 @@
+{
+  "api": 1,
+  "id": "io.github.tqk2811.film-negative",
+  "name": "Film Negative",
+  "used_for": [
+    "gpufx"
+  ],
+  "version": "1.0.0",
+  "description": "A scanned film negative: inverted colors over the orange mask, grain and a strip edge with sprocket holes.",
+  "inputs": [
+    {
+      "name": "src"
+    }
+  ],
+  "params": [
+    {
+      "name": "mode",
+      "type": "enum",
+      "values": {
+        "color": 0,
+        "bw": 1
+      },
+      "default": "color",
+      "description": "color: color negative over the orange mask; bw: black-and-white negative on a gray base"
+    },
+    {
+      "name": "mask",
+      "type": "color",
+      "default": "#d9874a",
+      "description": "Color of the film base (color mode)"
+    },
+    {
+      "name": "strength",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "description": "Strength: 0 is the original picture, 1 the full negative"
+    },
+    {
+      "name": "grain",
+      "type": "float",
+      "default": 0.25,
+      "min": 0,
+      "max": 1,
+      "description": "Film grain"
+    },
+    {
+      "name": "border",
+      "type": "bool",
+      "default": true,
+      "description": "Show the film edge with sprocket holes at top and bottom"
+    },
+    {
+      "name": "border_size",
+      "type": "float",
+      "default": 0.08,
+      "min": 0.02,
+      "max": 0.3,
+      "description": "Height of each film edge, share of the frame height"
+    },
+    {
+      "name": "hole_speed",
+      "type": "float",
+      "default": 0,
+      "min": -10,
+      "max": 10,
+      "description": "Sprocket holes scrolling past per second (0 = still)"
+    }
+  ],
+  "groups": [
+    {
+      "passes": [
+        {
+          "shader": "shaders/negative.wgsl"
+        }
+      ]
+    }
+  ]
+}
