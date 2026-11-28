@@ -5,8 +5,8 @@
   "used_for": [
     "gpufx"
   ],
-  "version": "1.0.0",
-  "description": "VHS tape: color fringes, wobbling lines, a rolling tracking band, noise and scanlines.",
+  "version": "1.1.0",
+  "description": "VHS tape: color fringes, wobbling lines, a rolling tracking band, noise, scanlines, head switching noise, smear, vignette and tracking error bursts.",
   "inputs": [
     {
       "name": "src"
@@ -60,6 +60,54 @@
       "min": 0,
       "max": 2,
       "description": "Color saturation"
+    },
+    {
+      "name": "head_switch",
+      "type": "float",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "description": "Head switching noise strip at the bottom"
+    },
+    {
+      "name": "vignette",
+      "type": "float",
+      "default": 0.35,
+      "min": 0,
+      "max": 1,
+      "description": "Darkening of the corners"
+    },
+    {
+      "name": "smear",
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "description": "Horizontal smear along the lines"
+    },
+    {
+      "name": "glitch_interval",
+      "type": "float",
+      "default": 4.0,
+      "min": 0,
+      "max": 30,
+      "description": "Seconds between tracking error bursts; 0 turns them off"
+    },
+    {
+      "name": "glitch_duration",
+      "type": "float",
+      "default": 0.35,
+      "min": 0.05,
+      "max": 3,
+      "description": "Length of a burst in seconds"
+    },
+    {
+      "name": "glitch_strength",
+      "type": "float",
+      "default": 0.7,
+      "min": 0,
+      "max": 1,
+      "description": "How far the bands of a burst tear sideways"
     }
   ],
   "groups": [

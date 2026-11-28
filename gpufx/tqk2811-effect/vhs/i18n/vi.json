@@ -1,6 +1,6 @@
 {
   "name": "Băng VHS",
-  "description": "Băng VHS: viền màu, đường lượn sóng, dải theo dõi cuộn, nhiễu và đường quét.",
+  "description": "Băng VHS: viền màu, đường lượn sóng, dải theo dõi cuộn, nhiễu, đường quét, nhiễu đầu từ, nhòe, tối góc và lỗi theo dõi định kỳ.",
   "tags": [
     "VHS",
     "băng từ",
@@ -31,6 +31,30 @@
     "saturation": {
       "label": "Bão hòa",
       "description": "Độ bão hòa màu"
+    },
+    "head_switch": {
+      "label": "Nhiễu đầu từ",
+      "description": "Dải nhiễu chuyển đầu từ ở đáy khung hình"
+    },
+    "vignette": {
+      "label": "Tối góc",
+      "description": "Độ tối ở các góc"
+    },
+    "smear": {
+      "label": "Nhòe ngang",
+      "description": "Độ nhòe ngang theo các đường"
+    },
+    "glitch_interval": {
+      "label": "Chu kỳ lỗi",
+      "description": "Số giây giữa các lần lỗi theo dõi; 0 là tắt"
+    },
+    "glitch_duration": {
+      "label": "Thời lượng lỗi",
+      "description": "Độ dài một lần lỗi, tính bằng giây"
+    },
+    "glitch_strength": {
+      "label": "Độ mạnh lỗi",
+      "description": "Mức xé ngang các dải khi lỗi"
     }
   }
 }

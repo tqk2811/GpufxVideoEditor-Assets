@@ -1,0 +1,37 @@
+{
+  "name": "Retro PS1",
+  "description": "Phong cách máy chơi game 3D đời đầu: độ phân giải thấp, ít màu với dither Bayer, các hàng rung lắc.",
+  "tags": [
+    "PS1",
+    "retro",
+    "pixel",
+    "dither",
+    "game"
+  ],
+  "params": {
+    "pixel_size": {
+      "label": "Cỡ pixel",
+      "description": "Kích thước một pixel thấp, tính bằng pixel màn hình"
+    },
+    "color_levels": {
+      "label": "Số mức màu",
+      "description": "Số mức mỗi kênh màu"
+    },
+    "dither": {
+      "label": "Dither",
+      "description": "Độ mạnh dither Bayer"
+    },
+    "jitter": {
+      "label": "Rung hàng",
+      "description": "Độ lượn và rung của các hàng"
+    },
+    "soft": {
+      "label": "Làm mềm",
+      "description": "Làm mềm giữa các pixel như màn CRT"
+    },
+    "amount": {
+      "label": "Cường độ",
+      "description": "Độ mạnh: 0 là ảnh gốc, 1 là hiệu ứng đầy đủ"
+    }
+  }
+}

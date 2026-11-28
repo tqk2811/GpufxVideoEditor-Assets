@@ -1,0 +1,37 @@
+{
+  "name": "Manga trắng đen",
+  "description": "Manga trắng đen: nét mực viền, chấm screentone cho vùng trung tính, bóng tô đen đặc, tùy chọn một màu nhấn cho vùng đỏ đậm.",
+  "tags": [
+    "manga",
+    "truyện tranh",
+    "trắng đen",
+    "screentone",
+    "chấm"
+  ],
+  "params": {
+    "threshold": {
+      "label": "Ngưỡng đen",
+      "description": "Độ sáng dưới mức này thì bóng thành đen đặc"
+    },
+    "dot_size": {
+      "label": "Cỡ chấm",
+      "description": "Khoảng cách chấm screentone, tính bằng pixel"
+    },
+    "line_strength": {
+      "label": "Độ đậm nét",
+      "description": "Độ đậm nét mực viền; 0 là tắt"
+    },
+    "accent": {
+      "label": "Màu nhấn",
+      "description": "Giữ vùng đỏ đậm bằng một màu nhấn"
+    },
+    "accent_color": {
+      "label": "Màu vùng nhấn",
+      "description": "Màu dùng cho vùng nhấn"
+    },
+    "amount": {
+      "label": "Cường độ",
+      "description": "Độ mạnh: 0 là ảnh gốc, 1 là hiệu ứng đầy đủ"
+    }
+  }
+}

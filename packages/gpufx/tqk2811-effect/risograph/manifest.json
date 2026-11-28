@@ -1,0 +1,91 @@
+{
+  "api": 1,
+  "id": "io.github.tqk2811.risograph",
+  "name": "Risograph",
+  "used_for": [
+    "gpufx"
+  ],
+  "version": "1.0.0",
+  "description": "Risograph print: two or three spot inks as offset halftone screens, slightly misregistered, on grainy paper.",
+  "inputs": [
+    {
+      "name": "src",
+      "mipmaps": true
+    }
+  ],
+  "params": [
+    {
+      "name": "ink1",
+      "type": "color",
+      "default": "#ff6a2b",
+      "description": "First ink (orange)"
+    },
+    {
+      "name": "ink2",
+      "type": "color",
+      "default": "#2459c9",
+      "description": "Second ink (blue)"
+    },
+    {
+      "name": "ink3",
+      "type": "color",
+      "default": "#ffd02e",
+      "description": "Third ink (yellow), used when layers is 3"
+    },
+    {
+      "name": "layers",
+      "type": "int",
+      "default": 3,
+      "min": 2,
+      "max": 3,
+      "description": "Number of ink layers"
+    },
+    {
+      "name": "dot_size",
+      "type": "float",
+      "default": 6.0,
+      "min": 2,
+      "max": 40,
+      "description": "Dot spacing in pixels"
+    },
+    {
+      "name": "misregistration",
+      "type": "float",
+      "default": 3.0,
+      "min": 0,
+      "max": 20,
+      "description": "Offset between the ink layers in pixels"
+    },
+    {
+      "name": "grain",
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "description": "Paper grain and uneven ink"
+    },
+    {
+      "name": "paper",
+      "type": "color",
+      "default": "#f3ecd8",
+      "description": "Paper color"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "description": "Strength: 0 is the original picture, 1 the full effect"
+    }
+  ],
+  "groups": [
+    {
+      "passes": [
+        {
+          "shader": "shaders/risograph.wgsl"
+        }
+      ]
+    }
+  ]
+}

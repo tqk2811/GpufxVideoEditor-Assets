@@ -1,0 +1,71 @@
+{
+  "api": 1,
+  "id": "io.github.tqk2811.manga-screentone",
+  "name": "Manga Screentone",
+  "used_for": [
+    "gpufx"
+  ],
+  "version": "1.0.0",
+  "description": "Black and white manga: ink outlines, screentone dots for midtones, solid black shadows, an optional accent color for strong reds.",
+  "inputs": [
+    {
+      "name": "src",
+      "mipmaps": true
+    }
+  ],
+  "params": [
+    {
+      "name": "threshold",
+      "type": "float",
+      "default": 0.22,
+      "min": 0,
+      "max": 0.6,
+      "description": "Brightness below which shadows become solid black"
+    },
+    {
+      "name": "dot_size",
+      "type": "float",
+      "default": 5.0,
+      "min": 2,
+      "max": 30,
+      "description": "Screentone dot spacing in pixels"
+    },
+    {
+      "name": "line_strength",
+      "type": "float",
+      "default": 1.0,
+      "min": 0,
+      "max": 3,
+      "description": "Strength of the ink outlines; 0 turns them off"
+    },
+    {
+      "name": "accent",
+      "type": "bool",
+      "default": false,
+      "description": "Keep strong reds as one accent color"
+    },
+    {
+      "name": "accent_color",
+      "type": "color",
+      "default": "#d8232a",
+      "description": "Accent color"
+    },
+    {
+      "name": "amount",
+      "type": "float",
+      "default": 1.0,
+      "min": 0,
+      "max": 1,
+      "description": "Strength: 0 is the original picture, 1 the full effect"
+    }
+  ],
+  "groups": [
+    {
+      "passes": [
+        {
+          "shader": "shaders/manga-screentone.wgsl"
+        }
+      ]
+    }
+  ]
+}

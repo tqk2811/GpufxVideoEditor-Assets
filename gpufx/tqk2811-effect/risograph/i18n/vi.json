@@ -1,0 +1,49 @@
+{
+  "name": "In Risograph",
+  "description": "In Risograph: hai hoặc ba lớp mực pha thành lưới chấm lệch góc, hơi lệch khớp, trên giấy có hạt.",
+  "tags": [
+    "risograph",
+    "in ấn",
+    "chấm",
+    "retro",
+    "mực"
+  ],
+  "params": {
+    "ink1": {
+      "label": "Mực 1",
+      "description": "Màu mực thứ nhất (cam)"
+    },
+    "ink2": {
+      "label": "Mực 2",
+      "description": "Màu mực thứ hai (xanh)"
+    },
+    "ink3": {
+      "label": "Mực 3",
+      "description": "Màu mực thứ ba (vàng), dùng khi số lớp là 3"
+    },
+    "layers": {
+      "label": "Số lớp mực",
+      "description": "Số lớp mực (2 hoặc 3)"
+    },
+    "dot_size": {
+      "label": "Cỡ chấm",
+      "description": "Khoảng cách chấm, tính bằng pixel"
+    },
+    "misregistration": {
+      "label": "Lệch khớp",
+      "description": "Độ lệch giữa các lớp mực, tính bằng pixel"
+    },
+    "grain": {
+      "label": "Hạt giấy",
+      "description": "Hạt giấy và mực loang không đều"
+    },
+    "paper": {
+      "label": "Màu giấy",
+      "description": "Màu giấy"
+    },
+    "amount": {
+      "label": "Cường độ",
+      "description": "Độ mạnh: 0 là ảnh gốc, 1 là hiệu ứng đầy đủ"
+    }
+  }
+}
