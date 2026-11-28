@@ -1,0 +1,25 @@
+{
+  "id": "flicker",
+  "name": "Flicker",
+  "kind": "loop",
+  "default_duration": 2.4,
+  "curve": {
+    "tracks": {
+      "opacity": [
+        { "t": 0, "value": 1, "ease": "hold" },
+        { "t": 0.08, "value": 0.55, "ease": "hold" },
+        { "t": 0.11, "value": 1, "ease": "hold" },
+        { "t": 0.31, "value": 0.8, "ease": "hold" },
+        { "t": 0.34, "value": 0.12, "ease": "hold" },
+        { "t": 0.37, "value": 1, "ease": "hold" },
+        { "t": 0.40, "value": 0.2, "ease": "hold" },
+        { "t": 0.43, "value": 1, "ease": "hold" },
+        { "t": 0.66, "value": 0.7, "ease": "hold" },
+        { "t": 0.70, "value": 1, "ease": "hold" },
+        { "t": 0.88, "value": 0.35, "ease": "hold" },
+        { "t": 0.91, "value": 1 },
+        { "t": 1, "value": 1 }
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "type": "text-style",
   "id": "tqk2811-text-style",
   "name": "Text styles: tqk2811",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "items": [
     {
       "id": "neon-pink",
@@ -1731,6 +1731,107 @@
           "Segoe UI",
           "Arial"
         ]
+      }
+    },
+    {
+      "id": "typewriter",
+      "name": "Typewriter",
+      "category": "retro",
+      "preview_text": "TYPEWRITER",
+      "style": {
+        "size": 0.055,
+        "weight": 400,
+        "color": [
+          250,
+          247,
+          238,
+          255
+        ],
+        "background": {
+          "color": [
+            20,
+            20,
+            22,
+            225
+          ],
+          "padding": 0.35,
+          "radius": 0.1
+        },
+        "letter_spacing": 0.04,
+        "font_hint": [
+          "Courier New",
+          "Consolas",
+          "Lucida Console",
+          "Cascadia Mono"
+        ]
+      },
+      "animation": {
+        "in": {
+          "preset": "tqk2811-clip-animation/typewriter",
+          "duration": 1.6
+        }
+      }
+    },
+    {
+      "id": "neon-sign-flicker",
+      "name": "Neon sign flicker",
+      "category": "neon",
+      "preview_text": "OPEN",
+      "style": {
+        "size": 0.08,
+        "weight": 700,
+        "fill": {
+          "kind": "solid",
+          "color": [
+            255,
+            244,
+            230,
+            255
+          ]
+        },
+        "outlines": [
+          {
+            "width": 0.03,
+            "paint": {
+              "kind": "solid",
+              "color": [
+                255,
+                96,
+                40,
+                255
+              ]
+            }
+          }
+        ],
+        "glow": {
+          "color": [
+            255,
+            80,
+            30,
+            255
+          ],
+          "outer_color": [
+            255,
+            0,
+            90,
+            255
+          ],
+          "radius": 0.5,
+          "intensity": 1.8,
+          "falloff": 1.5
+        },
+        "font_hint": [
+          "Nunito",
+          "Baloo 2",
+          "Segoe UI",
+          "Arial"
+        ]
+      },
+      "animation": {
+        "loop": {
+          "preset": "tqk2811-clip-animation/flicker",
+          "duration": 2.4
+        }
       }
     }
   ]

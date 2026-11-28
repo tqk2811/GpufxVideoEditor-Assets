@@ -1,7 +1,7 @@
 {
   "id": "tqk2811-clip-animation",
   "name": "Clip animations: tqk2811",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "items": [
     "v_drop_circle",
     "bounce_in",
@@ -27,6 +27,7 @@
     "swing",
     "float",
     "jitter",
+    "flicker",
     "wave",
     "slide_in_left_overshoot",
     "slide_in_right_overshoot",

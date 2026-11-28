@@ -187,6 +187,26 @@
         "retro",
         "tím hồng"
       ]
+    },
+    "typewriter": {
+      "name": "Máy đánh chữ",
+      "category": "Retro",
+      "tags": [
+        "máy đánh chữ",
+        "đánh máy",
+        "hoài cổ",
+        "gõ chữ"
+      ]
+    },
+    "neon-sign-flicker": {
+      "name": "Biển neon chập chờn",
+      "category": "Neon",
+      "tags": [
+        "neon",
+        "biển hiệu",
+        "nhấp nháy",
+        "phát sáng"
+      ]
     }
   }
 }

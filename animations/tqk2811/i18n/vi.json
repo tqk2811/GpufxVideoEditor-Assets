@@ -464,6 +464,15 @@
         "nảy",
         "lặp"
       ]
+    },
+    "flicker": {
+      "name": "Nhấp nháy neon",
+      "tags": [
+        "nhấp nháy",
+        "neon",
+        "chập chờn",
+        "lặp"
+      ]
     }
   }
 }
