@@ -1,0 +1,73 @@
+{
+  "api": 1,
+  "id": "io.github.tqk2811.boiling-lines",
+  "name": "Boiling Lines",
+  "used_for": [
+    "gpufx"
+  ],
+  "version": "1.0.0",
+  "description": "Hand-drawn look: wobbly ink outlines over flat colors, redrawn a few times per second.",
+  "inputs": [
+    {
+      "name": "src",
+      "mipmaps": true
+    }
+  ],
+  "params": [
+    {
+      "name": "line",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 2,
+      "description": "Strength of the ink outlines"
+    },
+    {
+      "name": "wobble",
+      "type": "float",
+      "default": 2.5,
+      "min": 0,
+      "max": 12,
+      "description": "How far the lines wobble, in pixels"
+    },
+    {
+      "name": "rate",
+      "type": "float",
+      "default": 10,
+      "min": 1,
+      "max": 30,
+      "description": "Redraws per second"
+    },
+    {
+      "name": "flatten",
+      "type": "float",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "description": "Color flattening: 0 keeps the shading, 1 gives a few flat tones"
+    },
+    {
+      "name": "paper",
+      "type": "color",
+      "default": "#f3ead6",
+      "description": "Paper color"
+    },
+    {
+      "name": "tint",
+      "type": "float",
+      "default": 0.35,
+      "min": 0,
+      "max": 1,
+      "description": "How much the paper color and grain show"
+    }
+  ],
+  "groups": [
+    {
+      "passes": [
+        {
+          "shader": "shaders/boiling.wgsl"
+        }
+      ]
+    }
+  ]
+}

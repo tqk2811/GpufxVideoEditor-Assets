@@ -1,0 +1,29 @@
+{
+  "name": "Xoáy tan chảy",
+  "description": "Clip đầu tan chảy xoáy vào tâm, clip thứ hai xoáy ngược mở ra.",
+  "tags": [
+    "chuyển cảnh",
+    "xoáy",
+    "tan chảy",
+    "ảo giác",
+    "swirl"
+  ],
+  "params": {
+    "progress": {
+      "label": "Tiến trình",
+      "description": "0 = clip đầu, 1 = clip thứ hai"
+    },
+    "swirl": {
+      "label": "Độ xoáy",
+      "description": "Độ xoáy tính bằng radian lúc mạnh nhất"
+    },
+    "warp": {
+      "label": "Độ uốn",
+      "description": "Độ uốn lượn"
+    },
+    "hue_shift": {
+      "label": "Lệch màu",
+      "description": "Độ lệch màu lúc mạnh nhất, tính bằng vòng"
+    }
+  }
+}

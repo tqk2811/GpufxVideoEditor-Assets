@@ -1,0 +1,37 @@
+{
+  "name": "Nét vẽ rung",
+  "description": "Kiểu vẽ tay: nét mực rung trên mảng màu phẳng, vẽ lại vài lần mỗi giây.",
+  "tags": [
+    "vẽ tay",
+    "hoạt hình",
+    "nét mực",
+    "rung",
+    "boiling"
+  ],
+  "params": {
+    "line": {
+      "label": "Độ đậm nét",
+      "description": "Độ đậm của nét mực viền"
+    },
+    "wobble": {
+      "label": "Độ rung",
+      "description": "Nét rung xa bao nhiêu, tính bằng pixel"
+    },
+    "rate": {
+      "label": "Tốc độ vẽ lại",
+      "description": "Số lần vẽ lại mỗi giây"
+    },
+    "flatten": {
+      "label": "Làm phẳng màu",
+      "description": "Làm phẳng màu: 0 giữ sắc độ, 1 còn vài mảng màu phẳng"
+    },
+    "paper": {
+      "label": "Màu giấy",
+      "description": "Màu giấy"
+    },
+    "tint": {
+      "label": "Ngả màu giấy",
+      "description": "Mức ngả theo màu và vân giấy"
+    }
+  }
+}

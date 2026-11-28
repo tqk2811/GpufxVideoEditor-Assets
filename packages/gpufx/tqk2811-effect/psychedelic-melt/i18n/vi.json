@@ -1,0 +1,33 @@
+{
+  "name": "Tan chảy ảo giác",
+  "description": "Ảnh uốn lượn, xoáy vào tâm và đổi màu liên tục.",
+  "tags": [
+    "ảo giác",
+    "xoáy",
+    "tan chảy",
+    "đổi màu",
+    "psychedelic"
+  ],
+  "params": {
+    "warp": {
+      "label": "Độ uốn",
+      "description": "Độ uốn lượn của ảnh"
+    },
+    "swirl": {
+      "label": "Độ xoáy",
+      "description": "Độ xoáy ở tâm tính bằng radian (âm thì xoáy ngược)"
+    },
+    "hue_speed": {
+      "label": "Tốc độ đổi màu",
+      "description": "Số vòng đổi màu mỗi giây"
+    },
+    "saturation": {
+      "label": "Độ bão hoà",
+      "description": "Độ bão hoà: 1 giữ nguyên, trên 1 làm rực hơn"
+    },
+    "speed": {
+      "label": "Tốc độ",
+      "description": "Tốc độ chuyển động"
+    }
+  }
+}
