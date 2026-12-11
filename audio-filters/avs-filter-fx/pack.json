@@ -143,6 +143,69 @@
         {"kind": "stereo", "width": 1.4},
         {"kind": "gain", "db": 2}
       ]
+    },
+    {
+      "id": "ringing-ears",
+      "name": "Ringing Ears",
+      "description": "Ears ringing after a blast: dull, quiet, the highs gone, with a faint thin whine on top.",
+      "category": "Hearing",
+      "tags": ["tinnitus", "ringing", "ears", "explosion", "shock", "muffled"],
+      "chain": [
+        {"kind": "low_pass", "hz": 900, "q": 0.8},
+        {"kind": "low_shelf", "hz": 200, "gain_db": 3},
+        {"kind": "whisper", "amount": 0.06},
+        {"kind": "peaking", "hz": 5200, "q": 14, "gain_db": 14},
+        {"kind": "stereo", "width": 0.5},
+        {"kind": "gain", "db": -8}
+      ]
+    },
+    {
+      "id": "ringing-ears-heavy",
+      "name": "Ringing Ears (Heavy)",
+      "description": "Deafened by a blast: a thick wall of muffled sound, almost no highs, a stronger whine and a dull echo.",
+      "category": "Hearing",
+      "tags": ["tinnitus", "ringing", "deaf", "explosion", "shock", "muffled"],
+      "chain": [
+        {"kind": "low_pass", "hz": 450, "q": 0.9},
+        {"kind": "low_shelf", "hz": 150, "gain_db": 4},
+        {"kind": "whisper", "amount": 0.1},
+        {"kind": "peaking", "hz": 4600, "q": 18, "gain_db": 20},
+        {"kind": "delay", "time_ms": 90, "feedback": 0.4, "mix": 0.25, "tone_hz": 600},
+        {"kind": "stereo", "width": 0.3},
+        {"kind": "gain", "db": -9}
+      ]
+    },
+    {
+      "id": "ears-underwater",
+      "name": "Ears Underwater",
+      "description": "Hearing from below the surface: a very low cut-off, a booming low resonance, a slow wobble and a dull echo.",
+      "category": "Spaces",
+      "tags": ["underwater", "diving", "swimming", "pool", "muffled", "submerged"],
+      "pitch": -1,
+      "chain": [
+        {"kind": "low_pass", "hz": 500, "q": 2.5},
+        {"kind": "peaking", "hz": 180, "q": 1.5, "gain_db": 5},
+        {"kind": "chorus", "rate_hz": 0.6, "depth_ms": 5, "delay_ms": 12, "mix": 0.6},
+        {"kind": "delay", "time_ms": 70, "feedback": 0.45, "mix": 0.25, "tone_hz": 500},
+        {"kind": "reverb", "room_size": 0.6, "damping": 0.9, "wet": 0.4, "dry": 0.6, "pre_delay_ms": 5, "width": 0.4},
+        {"kind": "stereo", "width": 0.4},
+        {"kind": "gain", "db": -2}
+      ]
+    },
+    {
+      "id": "half-submerged",
+      "name": "Half Submerged",
+      "description": "Ears at the waterline: the voice is half clear, half dull and swaying, with a little splashy wobble.",
+      "category": "Spaces",
+      "tags": ["underwater", "waterline", "swimming", "pool", "half", "splash"],
+      "chain": [
+        {"kind": "low_pass", "hz": 1800, "q": 1.2},
+        {"kind": "peaking", "hz": 250, "q": 1.2, "gain_db": 3},
+        {"kind": "chorus", "rate_hz": 1.1, "depth_ms": 4, "delay_ms": 10, "mix": 0.45},
+        {"kind": "reverb", "room_size": 0.45, "damping": 0.8, "wet": 0.3, "dry": 0.8, "pre_delay_ms": 2, "width": 0.6},
+        {"kind": "stereo", "width": 0.7},
+        {"kind": "gain", "db": -1}
+      ]
     }
   ]
 }
