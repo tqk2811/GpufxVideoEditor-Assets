@@ -1,0 +1,13 @@
+{
+  "name": "gpufx-audio-plugin-shell-shock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "gpufx audio filter plugin (ABI v1): shell shock - ringing ears, muffled and slowed surroundings that recover.",
+  "license": "MIT",
+  "scripts": {
+    "build": "asc assembly/index.ts -o ../../../audio-filters/avs-filter-fx/wasm/shell-shock.wasm -O3 --runtime stub --noAssert --converge"
+  },
+  "devDependencies": {
+    "assemblyscript": "0.28.21"
+  }
+}
