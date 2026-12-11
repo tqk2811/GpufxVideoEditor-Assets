@@ -77,7 +77,7 @@ when they share an output folder.
 
 | Bundle | Packs |
 |--------|-------|
-| `audio-packs.zip` | 339: 309 sounds in 15 categories, 30 music tracks |
+| `audio-packs.zip` | 343: 309 sounds in 15 categories, 30 music tracks, 4 own psychological-shock sounds |
 | `sticker-packs.zip` | 317: Fluent Emoji 107, Noto 120, tqk2811 20, animated Noto 46, animated tqk2811 24 |
 | `clip-animation-packs.zip` | 64: `avs-clip-animation` 7, `tqk2811-clip-animation` 57 |
 | `text-style-packs.zip` | 85: text styles 32, subtitle styles 53 |
@@ -99,6 +99,15 @@ audio is stored without recompression and the zips are reproducible byte for byt
 come from the catalogs; FLAC durations are read from the file header, MP3 durations from the catalog.
 The licence and attribution of these packs are the MIT licence of AI Video Studio, listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+`tqk2811-sfx-psych` (4 sounds for psychological-shock scenes: `heartbeat_dark_60`, `heartbeat_dark_accelerating`,
+`breath_heavy`, `heartbeat_breath_dark`, each 10 to 12 s, a seamless loop, peak -3 dBFS) is the exception: it is
+original work, synthesized by `audio/tqk2811-sfx-psych/generate.py` (standard library plus ffmpeg on PATH for FLAC),
+so it needs no AI Video Studio checkout, and it adds its zips to the same `audio-packs/` folder and `audio-packs.zip`:
+
+```sh
+py -I audio/tqk2811-sfx-psych/generate.py -o dist-audio [--wav <folder to listen to the sounds>]
+```
 
 ## Sticker packs
 
