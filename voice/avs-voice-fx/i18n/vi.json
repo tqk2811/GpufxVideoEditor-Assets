@@ -1,0 +1,16 @@
+{
+  "name": "Giọng: Hiệu ứng",
+  "description": "Hiệu ứng giọng cho thiết bị, không gian và nhân vật.",
+  "items": {
+    "telephone": {"name": "Điện thoại", "description": "Giọng qua đường điện thoại: dải tần hẹp, phần giữa hơi rè.", "category": "Thiết bị", "tags": ["điện thoại", "cuộc gọi", "rè"]},
+    "radio": {"name": "Bộ đàm / Radio", "description": "Bộ đàm: dải mỏng, méo, có chút tiếng xì dưới giọng.", "category": "Thiết bị", "tags": ["bộ đàm", "radio", "cảnh sát", "quân đội"]},
+    "megaphone": {"name": "Loa phóng thanh", "description": "Loa cầm tay: dải giữa chói, méo mạnh.", "category": "Thiết bị", "tags": ["loa", "loa phóng thanh", "thông báo"]},
+    "cave": {"name": "Hang động", "description": "Trong hang: tiếng vọng sớm tối và reverb đá dài, rộng.", "category": "Không gian", "tags": ["hang động", "tiếng vọng", "đá", "dưới lòng đất"]},
+    "hall": {"name": "Hội trường / Sân vận động", "description": "Hội trường hay sân vận động: reverb rất lớn, sáng, có tiếng dội muộn từ phía xa.", "category": "Không gian", "tags": ["hội trường", "sân vận động", "nhà thờ", "rộng lớn"]},
+    "underwater": {"name": "Dưới nước", "description": "Nói dưới nước: chỉ còn dải trầm, chao đảo, trong không gian đục.", "category": "Không gian", "tags": ["dưới nước", "nước", "đục", "biển"]},
+    "small-room": {"name": "Phòng nhỏ", "description": "Một phòng nhỏ, hơi hộp, sát quanh giọng.", "category": "Không gian", "tags": ["phòng", "nhỏ", "trong nhà"]},
+    "robot": {"name": "Rô-bốt", "description": "Giọng máy kim loại: ring modulation qua một comb ngắn ngân.", "category": "Nhân vật", "tags": ["rô-bốt", "máy", "kim loại", "viễn tưởng"]},
+    "monster": {"name": "Quái vật", "description": "Sinh vật khổng lồ: trầm hơn nhiều, nặng phần trầm và sần sùi.", "category": "Nhân vật", "tags": ["quái vật", "ác quỷ", "khổng lồ", "trầm"]},
+    "ghost": {"name": "Hồn ma", "description": "Giọng ma quái: nhiều hơi, chập chờn, trải rộng trong reverb dài lạnh.", "category": "Nhân vật", "tags": ["hồn ma", "linh hồn", "kinh dị", "rùng rợn"]}
+  }
+}

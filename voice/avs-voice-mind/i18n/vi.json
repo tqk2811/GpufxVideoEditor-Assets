@@ -1,0 +1,14 @@
+{
+  "name": "Giọng: Tâm trí",
+  "description": "Hiệu ứng giọng cho lời nghĩ, độc thoại nội tâm, ký ức và giấc mơ.",
+  "items": {
+    "inner-voice": {"name": "Giọng trong đầu", "description": "Giọng nói trong đầu nhân vật: gần, mono, hơi tối và trầm, trong một phòng nhỏ mềm.", "category": "Tâm trí", "tags": ["giọng trong đầu", "suy nghĩ", "độc thoại", "nội tâm"]},
+    "whispered-thought": {"name": "Nghĩ thầm", "description": "Lời nghĩ thầm: nhỏ, nhiều hơi, mờ đục, có không gian mờ quanh.", "category": "Tâm trí", "tags": ["thì thầm", "nghĩ thầm", "nhẹ", "bí mật"]},
+    "echoing-thought": {"name": "Suy nghĩ vọng lại", "description": "Ý nghĩ cứ lặp lại: tiếng vọng tối lặp nhiều lần trên một phòng nhẹ.", "category": "Tâm trí", "tags": ["tiếng vọng", "lặp lại", "ám ảnh", "suy nghĩ"]},
+    "memory": {"name": "Ký ức / Hồi tưởng", "description": "Giọng từ quá khứ: dải tần hẹp như âm cũ trong một không gian rộng mờ dần.", "category": "Tâm trí", "tags": ["ký ức", "hồi tưởng", "quá khứ", "hoài niệm"]},
+    "dream": {"name": "Giấc mơ", "description": "Giọng mơ màng: hơi cao, được nhân đôi bằng chorus chậm và chìm trong reverb dài mềm.", "category": "Tâm trí", "tags": ["giấc mơ", "mơ màng", "ngủ", "siêu thực"]},
+    "telepathy": {"name": "Thần giao cách cảm", "description": "Truyền ý nghĩ: ánh kim loại nhẹ, giọng nhân đôi và không gian rộng thoáng.", "category": "Tâm trí", "tags": ["thần giao cách cảm", "ngoại cảm", "viễn tưởng", "tâm trí"]},
+    "conscience": {"name": "Lương tâm", "description": "Tiếng nói lương tâm: trầm hơn, chắc và rất gần, thoáng một phòng nhỏ.", "category": "Tâm trí", "tags": ["lương tâm", "nội tâm", "trầm", "nghiêm"]},
+    "whisper-voice": {"name": "Giọng thì thầm", "description": "Lời nói thành tiếng thì thầm khô, nhiều hơi, sát bên tai.", "category": "Tâm trí", "tags": ["thì thầm", "hơi thở", "asmr", "gần"]}
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "avs-voice-mind",
+  "name": "Voice: Mind",
+  "version": "0.1.0",
+  "items": [
+    {
+      "id": "inner-voice",
+      "name": "Inner Voice",
+      "description": "The voice in a character's head: close, mono, a little darker and lower, in a small soft room.",
+      "category": "Mind",
+      "tags": ["inner voice", "thought", "monologue", "head", "mind"],
+      "pitch": -0.5,
+      "chain": [
+        {"kind": "high_pass", "hz": 140, "q": 0.7},
+        {"kind": "low_pass", "hz": 6500, "q": 0.7},
+        {"kind": "peaking", "hz": 2500, "q": 1.0, "gain_db": -2},
+        {"kind": "reverb", "room_size": 0.25, "damping": 0.6, "wet": 0.28, "dry": 0.85, "pre_delay_ms": 6, "width": 0.2},
+        {"kind": "stereo", "width": 0},
+        {"kind": "gain", "db": 1}
+      ]
+    },
+    {
+      "id": "whispered-thought",
+      "name": "Whispered Thought",
+      "description": "A thought said under the breath: soft, breathy and muffled, with a hazy room around it.",
+      "category": "Mind",
+      "tags": ["whisper", "thought", "soft", "breath", "secret"],
+      "chain": [
+        {"kind": "whisper", "amount": 0.55},
+        {"kind": "high_pass", "hz": 250, "q": 0.7},
+        {"kind": "low_pass", "hz": 4500, "q": 0.7},
+        {"kind": "reverb", "room_size": 0.35, "damping": 0.7, "wet": 0.35, "dry": 0.8, "pre_delay_ms": 10, "width": 0.3},
+        {"kind": "stereo", "width": 0.4},
+        {"kind": "gain", "db": 2}
+      ]
+    },
+    {
+      "id": "echoing-thought",
+      "name": "Echoing Thought",
+      "description": "A thought that keeps coming back: dark repeating echoes over a light room.",
+      "category": "Mind",
+      "tags": ["echo", "thought", "repeat", "obsession", "mind"],
+      "chain": [
+        {"kind": "high_pass", "hz": 150, "q": 0.7},
+        {"kind": "low_pass", "hz": 7000, "q": 0.7},
+        {"kind": "delay", "time_ms": 220, "feedback": 0.45, "mix": 0.45, "tone_hz": 3000},
+        {"kind": "reverb", "room_size": 0.4, "damping": 0.5, "wet": 0.25, "dry": 0.9, "pre_delay_ms": 0, "width": 0.6},
+        {"kind": "stereo", "width": 0.6}
+      ]
+    },
+    {
+      "id": "memory",
+      "name": "Memory / Flashback",
+      "description": "A voice from the past: a narrow, old-sounding band in a large fading space.",
+      "category": "Mind",
+      "tags": ["memory", "flashback", "past", "nostalgia", "recall"],
+      "chain": [
+        {"kind": "high_pass", "hz": 300, "q": 0.7},
+        {"kind": "low_pass", "hz": 3200, "q": 0.9},
+        {"kind": "peaking", "hz": 1500, "q": 0.8, "gain_db": 3},
+        {"kind": "reverb", "room_size": 0.75, "damping": 0.45, "wet": 0.45, "dry": 0.7, "pre_delay_ms": 25, "width": 0.8},
+        {"kind": "gain", "db": 4}
+      ]
+    },
+    {
+      "id": "dream",
+      "name": "Dream",
+      "description": "A dreamy voice: slightly raised, doubled by a slow chorus and washed in a long soft reverb.",
+      "category": "Mind",
+      "tags": ["dream", "dreamy", "sleep", "surreal", "floating"],
+      "pitch": 1,
+      "chain": [
+        {"kind": "chorus", "rate_hz": 0.35, "depth_ms": 4, "delay_ms": 18, "mix": 0.6},
+        {"kind": "high_shelf", "hz": 6000, "gain_db": -4},
+        {"kind": "reverb", "room_size": 0.85, "damping": 0.3, "wet": 0.5, "dry": 0.7, "pre_delay_ms": 30, "width": 1},
+        {"kind": "gain", "db": -2}
+      ]
+    },
+    {
+      "id": "telepathy",
+      "name": "Telepathy",
+      "description": "Mind to mind: a faint metallic shimmer, a doubled voice and a wide, airy space.",
+      "category": "Mind",
+      "tags": ["telepathy", "psychic", "mind", "sci-fi", "message"],
+      "chain": [
+        {"kind": "high_pass", "hz": 180, "q": 0.7},
+        {"kind": "ring_mod", "hz": 220, "mix": 0.25},
+        {"kind": "chorus", "rate_hz": 0.2, "depth_ms": 1, "delay_ms": 12, "mix": 0.7},
+        {"kind": "reverb", "room_size": 0.55, "damping": 0.4, "wet": 0.35, "dry": 0.85, "pre_delay_ms": 15, "width": 0.9},
+        {"kind": "gain", "db": 2}
+      ]
+    },
+    {
+      "id": "conscience",
+      "name": "Conscience",
+      "description": "The voice of conscience: lower, firm and very close, with a hint of a small room.",
+      "category": "Mind",
+      "tags": ["conscience", "inner voice", "deep", "close", "serious"],
+      "pitch": -2,
+      "chain": [
+        {"kind": "high_pass", "hz": 90, "q": 0.7},
+        {"kind": "low_shelf", "hz": 200, "gain_db": 2},
+        {"kind": "peaking", "hz": 3000, "q": 1.0, "gain_db": -3},
+        {"kind": "reverb", "room_size": 0.2, "damping": 0.7, "wet": 0.2, "dry": 0.95, "pre_delay_ms": 4, "width": 0.2},
+        {"kind": "stereo", "width": 0}
+      ]
+    },
+    {
+      "id": "whisper-voice",
+      "name": "Whisper Voice",
+      "description": "Speech turned into a dry, airy whisper right at the ear.",
+      "category": "Mind",
+      "tags": ["whisper", "breath", "asmr", "close", "quiet"],
+      "chain": [
+        {"kind": "whisper", "amount": 0.85},
+        {"kind": "high_pass", "hz": 400, "q": 0.7},
+        {"kind": "peaking", "hz": 5000, "q": 0.9, "gain_db": 3},
+        {"kind": "low_pass", "hz": 9000, "q": 0.7},
+        {"kind": "gain", "db": -3}
+      ]
+    }
+  ]
+}

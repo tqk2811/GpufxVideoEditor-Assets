@@ -1,0 +1,148 @@
+{
+  "id": "avs-voice-fx",
+  "name": "Voice: Effects",
+  "version": "0.1.0",
+  "items": [
+    {
+      "id": "telephone",
+      "name": "Telephone",
+      "description": "A voice over a phone line: a narrow band with a slightly overdriven middle.",
+      "category": "Devices",
+      "tags": ["telephone", "phone", "call", "lo-fi", "band"],
+      "chain": [
+        {"kind": "high_pass", "hz": 400, "q": 0.9},
+        {"kind": "low_pass", "hz": 3400, "q": 0.9},
+        {"kind": "peaking", "hz": 1800, "q": 1.0, "gain_db": 4},
+        {"kind": "drive", "amount": 0.25},
+        {"kind": "stereo", "width": 0},
+        {"kind": "gain", "db": -7}
+      ]
+    },
+    {
+      "id": "radio",
+      "name": "Radio / Walkie-Talkie",
+      "description": "A two-way radio: a thin, distorted band with a little hiss under the voice.",
+      "category": "Devices",
+      "tags": ["radio", "walkie-talkie", "police", "military", "transmission"],
+      "chain": [
+        {"kind": "high_pass", "hz": 500, "q": 1.0},
+        {"kind": "low_pass", "hz": 2800, "q": 1.2},
+        {"kind": "peaking", "hz": 1500, "q": 1.2, "gain_db": 5},
+        {"kind": "drive", "amount": 0.5},
+        {"kind": "whisper", "amount": 0.08},
+        {"kind": "stereo", "width": 0},
+        {"kind": "gain", "db": -9}
+      ]
+    },
+    {
+      "id": "megaphone",
+      "name": "Megaphone",
+      "description": "A loudhailer: a honky, hard-driven middle band.",
+      "category": "Devices",
+      "tags": ["megaphone", "loudspeaker", "bullhorn", "announcement", "protest"],
+      "chain": [
+        {"kind": "high_pass", "hz": 600, "q": 1.1},
+        {"kind": "low_pass", "hz": 4000, "q": 1.3},
+        {"kind": "peaking", "hz": 2000, "q": 1.5, "gain_db": 8},
+        {"kind": "drive", "amount": 0.65},
+        {"kind": "stereo", "width": 0},
+        {"kind": "gain", "db": -10}
+      ]
+    },
+    {
+      "id": "cave",
+      "name": "Cave",
+      "description": "Inside a cave: dark early echoes and a long, wide stone reverb.",
+      "category": "Spaces",
+      "tags": ["cave", "echo", "stone", "underground", "reverb"],
+      "chain": [
+        {"kind": "high_pass", "hz": 80, "q": 0.7},
+        {"kind": "delay", "time_ms": 140, "feedback": 0.35, "mix": 0.35, "tone_hz": 2500},
+        {"kind": "reverb", "room_size": 0.9, "damping": 0.25, "wet": 0.55, "dry": 0.75, "pre_delay_ms": 40, "width": 1},
+        {"kind": "gain", "db": -2}
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "Hall / Stadium",
+      "description": "A big hall or stadium: a huge bright reverb with a late slap back from the far side.",
+      "category": "Spaces",
+      "tags": ["hall", "stadium", "arena", "church", "big"],
+      "chain": [
+        {"kind": "low_shelf", "hz": 150, "gain_db": -2},
+        {"kind": "delay", "time_ms": 300, "feedback": 0.2, "mix": 0.15, "tone_hz": 2000},
+        {"kind": "reverb", "room_size": 0.95, "damping": 0.35, "wet": 0.5, "dry": 0.8, "pre_delay_ms": 60, "width": 1},
+        {"kind": "gain", "db": -2}
+      ]
+    },
+    {
+      "id": "underwater",
+      "name": "Underwater",
+      "description": "Speaking under water: everything above the low end gone, wobbling, in a dull space.",
+      "category": "Spaces",
+      "tags": ["underwater", "water", "muffled", "sea", "drown"],
+      "pitch": -1,
+      "chain": [
+        {"kind": "low_pass", "hz": 600, "q": 1.5},
+        {"kind": "chorus", "rate_hz": 1.5, "depth_ms": 3, "delay_ms": 8, "mix": 0.5},
+        {"kind": "reverb", "room_size": 0.5, "damping": 0.9, "wet": 0.4, "dry": 0.7, "pre_delay_ms": 0, "width": 0.5},
+        {"kind": "gain", "db": 2}
+      ]
+    },
+    {
+      "id": "small-room",
+      "name": "Small Room",
+      "description": "A small, slightly boxy room close around the voice.",
+      "category": "Spaces",
+      "tags": ["room", "small", "box", "indoor", "close"],
+      "chain": [
+        {"kind": "peaking", "hz": 400, "q": 1.0, "gain_db": 2},
+        {"kind": "reverb", "room_size": 0.15, "damping": 0.5, "wet": 0.3, "dry": 0.95, "pre_delay_ms": 2, "width": 0.5}
+      ]
+    },
+    {
+      "id": "robot",
+      "name": "Robot",
+      "description": "A metallic machine voice: ring modulation through a short ringing comb.",
+      "category": "Characters",
+      "tags": ["robot", "machine", "android", "metallic", "sci-fi"],
+      "chain": [
+        {"kind": "high_pass", "hz": 150, "q": 0.7},
+        {"kind": "ring_mod", "hz": 70, "mix": 0.9},
+        {"kind": "delay", "time_ms": 12, "feedback": 0.5, "mix": 0.5},
+        {"kind": "drive", "amount": 0.3},
+        {"kind": "stereo", "width": 0},
+        {"kind": "gain", "db": -6}
+      ]
+    },
+    {
+      "id": "monster",
+      "name": "Monster",
+      "description": "A huge creature: far lower, heavy in the low end and gritty.",
+      "category": "Characters",
+      "tags": ["monster", "beast", "demon", "giant", "deep"],
+      "pitch": -7,
+      "chain": [
+        {"kind": "low_shelf", "hz": 150, "gain_db": 5},
+        {"kind": "drive", "amount": 0.2},
+        {"kind": "reverb", "room_size": 0.4, "damping": 0.6, "wet": 0.2, "dry": 0.95, "pre_delay_ms": 10, "width": 0.6},
+        {"kind": "gain", "db": -11}
+      ]
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "description": "A haunting voice: breathy, wavering and spread wide in a long cold reverb.",
+      "category": "Characters",
+      "tags": ["ghost", "spirit", "haunted", "horror", "eerie"],
+      "chain": [
+        {"kind": "high_pass", "hz": 300, "q": 0.7},
+        {"kind": "whisper", "amount": 0.3},
+        {"kind": "chorus", "rate_hz": 0.25, "depth_ms": 6, "delay_ms": 20, "mix": 0.5},
+        {"kind": "reverb", "room_size": 0.92, "damping": 0.2, "wet": 0.6, "dry": 0.6, "pre_delay_ms": 50, "width": 1},
+        {"kind": "stereo", "width": 1.4},
+        {"kind": "gain", "db": 2}
+      ]
+    }
+  ]
+}
