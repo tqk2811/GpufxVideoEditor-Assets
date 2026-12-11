@@ -1,6 +1,6 @@
 {
-  "name": "Giọng: Hiệu ứng",
-  "description": "Hiệu ứng giọng cho thiết bị, không gian và nhân vật.",
+  "name": "Bộ lọc: Hiệu ứng",
+  "description": "Bộ lọc âm thanh cho thiết bị, không gian và nhân vật.",
   "items": {
     "telephone": {"name": "Điện thoại", "description": "Giọng qua đường điện thoại: dải tần hẹp, phần giữa hơi rè.", "category": "Thiết bị", "tags": ["điện thoại", "cuộc gọi", "rè"]},
     "radio": {"name": "Bộ đàm / Radio", "description": "Bộ đàm: dải mỏng, méo, có chút tiếng xì dưới giọng.", "category": "Thiết bị", "tags": ["bộ đàm", "radio", "cảnh sát", "quân đội"]},

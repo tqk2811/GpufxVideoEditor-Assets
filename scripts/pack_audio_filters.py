@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Build the voice effect packs: settings of the editor's voice change, no recorded sound.
+"""Build the audio filter packs: settings of the editor's audio filter of a clip (any sound, not only voices), no recorded sound.
 
-    py -I scripts/pack_voice.py            # -> dist/voice-effect-packs/<collection>-<item id>.zip
-                                           #    and dist/voice-effect-packs.zip
-    py -I scripts/pack_voice.py -o out     # into out/
-    py -I scripts/pack_voice.py --check    # only validate the sources
+    py -I scripts/pack_audio_filters.py            # -> dist/audio-filter-packs/<collection>-<item id>.zip
+                                           #    and dist/audio-filter-packs.zip
+    py -I scripts/pack_audio_filters.py -o out     # into out/
+    py -I scripts/pack_audio_filters.py --check    # only validate the sources
 
-Source: voice/<collection>/pack.json (id, name, version, items: every item in order, each with id,
+Source: audio-filters/<collection>/pack.json (id, name, version, items: every item in order, each with id,
 name, description, category, tags, an optional pitch in semitones and its chain of stages),
 LICENSE.txt, NOTICE.txt and i18n/<code>.json. Every item is its own pack (see item_packs.py): each
-zip has, at its root, manifest.json (format 1, type "voice-effect", items = [the item], collection
+zip has, at its root, manifest.json (format 1, type "audio-filter", items = [the item], collection
 and collection_name = the pack.json id and name), LICENSE.txt, NOTICE.txt and i18n/<code>.json;
-voice-effect-packs.zip bundles them all. It is reproducible byte for byte (sorted entries, fixed
+audio-filter-packs.zip bundles them all. It is reproducible byte for byte (sorted entries, fixed
 timestamps). Standard library only.
 
 Before writing, the manifest is checked with the rules of the editor's strict reader
-(crates/d3d12-backend/src/voice_effect_pack.rs and engine::voice_fx::check_voice_chain): known
+(crates/d3d12-backend/src/audio_filter_pack.rs and engine::audio_filter::check_filter_chain): known
 fields only, safe ids, pitch within -12..12, at most 16 stages, and each stage kind with its fields
 and ranges.
 """
@@ -32,13 +32,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from item_packs import item_i18n_entries, item_manifest, remove_collection, type_folder, write_bundle  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "voice"
+SOURCE = ROOT / "audio-filters"
 SPDX = {
-    "avs-voice-mind": "MIT",
-    "avs-voice-fx": "MIT",
+    "avs-filter-mind": "MIT",
+    "avs-filter-fx": "MIT",
 }
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
-KIND = "voice-effect"  # -> voice-effect-packs/ and voice-effect-packs.zip
+KIND = "audio-filter"  # -> audio-filter-packs/ and audio-filter-packs.zip
 SAFE_ID = re.compile(r"^[A-Za-z0-9._-]+$")
 MAX_STAGES = 16
 MAX_PITCH = 12.0
@@ -139,7 +139,7 @@ def check_manifest(manifest):
 
 
 def read_collection(folder):
-    """Read voice/<collection>/pack.json; return the manifest of the whole collection."""
+    """Read audio-filters/<collection>/pack.json; return the manifest of the whole collection."""
     where = f"{folder.name}/pack.json"
     source = json.loads((folder / "pack.json").read_text(encoding="utf-8"))
     check_fields(where, source, ("id", "name", "version", "items"))
@@ -165,7 +165,7 @@ def read_collection(folder):
 
 
 def collection_folders():
-    """Every folder of voice/ with a pack.json, in name order."""
+    """Every folder of audio-filters/ with a pack.json, in name order."""
     return sorted(p.parent for p in SOURCE.glob("*/pack.json"))
 
 

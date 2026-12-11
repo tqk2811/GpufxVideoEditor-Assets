@@ -1,6 +1,6 @@
 {
-  "id": "avs-voice-fx",
-  "name": "Voice: Effects",
+  "id": "avs-filter-fx",
+  "name": "Filter: Effects",
   "version": "0.1.0",
   "items": [
     {

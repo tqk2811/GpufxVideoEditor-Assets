@@ -1,7 +1,7 @@
-Voice: Mind
+Filter: Effects
 
 Copyright (c) 2026 tqk2811
 https://github.com/tqk2811/GpufxVideoEditor-Assets
 
-Original work: voice effect chains (filters, reverb, echo, chorus, whisper) written for
+Original work: audio filter chains (filters, reverb, echo, ring modulation, drive) written for
 GpufxVideoEditor. They hold settings only, no recorded sound. MIT License.

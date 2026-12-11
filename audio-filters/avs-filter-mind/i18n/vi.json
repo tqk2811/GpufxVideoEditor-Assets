@@ -1,6 +1,6 @@
 {
-  "name": "Giọng: Tâm trí",
-  "description": "Hiệu ứng giọng cho lời nghĩ, độc thoại nội tâm, ký ức và giấc mơ.",
+  "name": "Bộ lọc: Tâm trí",
+  "description": "Bộ lọc âm thanh cho lời nghĩ, độc thoại nội tâm, ký ức và giấc mơ.",
   "items": {
     "inner-voice": {"name": "Giọng trong đầu", "description": "Giọng nói trong đầu nhân vật: gần, mono, hơi tối và trầm, trong một phòng nhỏ mềm.", "category": "Tâm trí", "tags": ["giọng trong đầu", "suy nghĩ", "độc thoại", "nội tâm"]},
     "whispered-thought": {"name": "Nghĩ thầm", "description": "Lời nghĩ thầm: nhỏ, nhiều hơi, mờ đục, có không gian mờ quanh.", "category": "Tâm trí", "tags": ["thì thầm", "nghĩ thầm", "nhẹ", "bí mật"]},

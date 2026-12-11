@@ -52,7 +52,7 @@ The build fails when an inner zip is missing or its manifest `id` differs from t
 
 ## One item per pack
 
-Every content pack (sound, music track, sticker, clip animation, text or subtitle style, voice effect) holds exactly
+Every content pack (sound, music track, sticker, clip animation, text or subtitle style, audio filter) holds exactly
 one item. The sources stay grouped in collections (an AI Video Studio category, a `pack.json`, a sticker
 script), and the scripts split them with `scripts/item_packs.py`:
 
@@ -70,7 +70,7 @@ pack carries the `LICENSE.txt`, `NOTICE.txt` and `license` block of its collecti
 
 The pack zips of a type are written to `<output>/<type>-packs/`, and `<output>/<type>-packs.zip` is a
 plain zip (stored) holding every zip of that folder, for a single download: `audio-packs.zip`,
-`sticker-packs.zip`, `clip-animation-packs.zip`, `text-style-packs.zip` and `voice-effect-packs.zip`. Unpack it, then install each
+`sticker-packs.zip`, `clip-animation-packs.zip`, `text-style-packs.zip` and `audio-filter-packs.zip`. Unpack it, then install each
 inner zip. A script removes the zips of its own collections from the folder before writing them again,
 and rebuilds the bundle from the whole folder, so the five sticker scripts fill one `sticker-packs.zip`
 when they share an output folder.
@@ -81,7 +81,7 @@ when they share an output folder.
 | `sticker-packs.zip` | 317: Fluent Emoji 107, Noto 120, tqk2811 20, animated Noto 46, animated tqk2811 24 |
 | `clip-animation-packs.zip` | 64: `avs-clip-animation` 7, `tqk2811-clip-animation` 57 |
 | `text-style-packs.zip` | 85: text styles 32, subtitle styles 53 |
-| `voice-effect-packs.zip` | 18: `avs-voice-mind` 8, `avs-voice-fx` 10 |
+| `audio-filter-packs.zip` | 18: `avs-filter-mind` 8, `avs-filter-fx` 10 |
 
 ## Audio packs
 
@@ -273,18 +273,18 @@ spoken, upcoming and emphasised words) is filled in, though the editor does not 
 only hints; the editor picks the first one installed. Styles that need shaders, particles, textures,
 blending or per-character motion are left out; [docs/Backlog-vi.md](docs/Backlog-vi.md) lists them.
 
-## Voice effect packs
+## Audio filter packs
 
-Settings of the editor's voice change (`"type": "voice-effect"`), no recorded sound: each item is a pitch
+Settings of the editor's audio filter of a clip, for any sound (`"type": "audio-filter"`), no recorded sound: each item is a pitch
 shift in semitones and a chain of processing stages the editor runs on the sound of a clip. The sources are
-`voice/<collection>/pack.json` (id, name, version and `items`, each with `id`, `name`, `description`,
+`audio-filters/<collection>/pack.json` (id, name, version and `items`, each with `id`, `name`, `description`,
 `category`, `tags`, an optional `pitch` and `chain`), `LICENSE.txt`, `NOTICE.txt` and `i18n/vi.json`.
-`scripts/pack_voice.py` checks them with the rules of the editor's reader
-(`crates/d3d12-backend/src/voice_effect_pack.rs`) and writes one pack per item:
+`scripts/pack_audio_filters.py` checks them with the rules of the editor's reader
+(`crates/d3d12-backend/src/audio_filter_pack.rs`) and writes one pack per item:
 
 ```sh
-py -I scripts/pack_voice.py --check      # only validate
-py -I scripts/pack_voice.py -o dist      # -> dist/voice-effect-packs/<collection>-<item>.zip, dist/voice-effect-packs.zip
+py -I scripts/pack_audio_filters.py --check      # only validate
+py -I scripts/pack_audio_filters.py -o dist      # -> dist/audio-filter-packs/<collection>-<item>.zip, dist/audio-filter-packs.zip
 ```
 
 A stage is an object with a `kind`: `low_pass`, `high_pass`, `band_pass` (`hz` 20-20000, `q` 0.1-18),
@@ -298,10 +298,10 @@ purpose for the whispers.
 
 | Collection | Items | Licence |
 |------------|-------|---------|
-| `avs-voice-mind` | Inner Voice, Whispered Thought, Echoing Thought, Memory / Flashback, Dream, Telepathy, Conscience, Whisper Voice | MIT (original work) |
-| `avs-voice-fx` | Telephone, Radio / Walkie-Talkie, Megaphone, Cave, Hall / Stadium, Underwater, Small Room, Robot, Monster, Ghost | MIT (original work) |
+| `avs-filter-mind` | Inner Voice, Whispered Thought, Echoing Thought, Memory / Flashback, Dream, Telepathy, Conscience, Whisper Voice | MIT (original work) |
+| `avs-filter-fx` | Telephone, Radio / Walkie-Talkie, Megaphone, Cave, Hall / Stadium, Underwater, Small Room, Robot, Monster, Ghost | MIT (original work) |
 
-The release tag is `voice-v0.1.0`, holding `voice-effect-packs.zip`; the editor's
+The release tag is `audio-filters-v0.1.0`, holding `audio-filter-packs.zip`; the editor's
 `scripts/setup-debug-packages.ps1` installs it.
 
 ## Translations
