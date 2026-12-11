@@ -1,0 +1,13 @@
+{
+  "name": "Vlog máy quay",
+  "description": "Vlog dọc 15 giây với khung máy quay REC nhấp nháy: collage mở đầu trên nền sao, rồi sáu cảnh nối bằng chuyển cảnh nghiêng, rung và zoom.",
+  "items": {
+    "slot1": { "name": "Cảnh 1 (kèm ô mở đầu)" },
+    "slot2": { "name": "Cảnh 2 (kèm ô mở đầu)" },
+    "slot3": { "name": "Cảnh 3 (kèm ô mở đầu)" },
+    "slot4": { "name": "Cảnh 4 (soi gương)" },
+    "slot5": { "name": "Cảnh 5 (kèm ô mở đầu)" },
+    "slot6": { "name": "Cảnh 6 (kết)" },
+    "slot7": { "name": "Nhạc nền" }
+  }
+}

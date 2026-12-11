@@ -78,7 +78,7 @@ when they share an output folder.
 | Bundle | Packs |
 |--------|-------|
 | `audio-packs.zip` | 339: 309 sounds in 15 categories, 30 music tracks |
-| `sticker-packs.zip` | 317: Fluent Emoji 107, Noto 120, tqk2811 20, animated Noto 46, animated tqk2811 24 |
+| `sticker-packs.zip` | 317: Fluent Emoji 107, Noto 120, tqk2811 20, animated Noto 46, animated tqk2811 26 |
 | `clip-animation-packs.zip` | 64: `avs-clip-animation` 7, `tqk2811-clip-animation` 57 |
 | `text-style-packs.zip` | 85: text styles 32, subtitle styles 53 |
 | `audio-filter-packs.zip` | 23: `avs-filter-mind` 8, `avs-filter-fx` 15 |
@@ -108,7 +108,7 @@ The licence and attribution of these packs are the MIT licence of AI Video Studi
 | `noto-stickers` | 120 Noto Emoji: 59 emotions, 29 arrows, 32 marks | Apache-2.0 (Google) | `stickers/noto-stickers/generate.py` |
 | `tqk2811-stickers` | 20 drawn here: 12 labels (Subscribe, Like, Share, Follow, Live, New, Sale...) and 8 frames and bubbles | MIT (original work) | `stickers/tqk2811-stickers/generate.py` |
 | `noto-animated-stickers` | 46 Animated Noto Emoji (animated WebP, 512x512): 20 emotions, 7 hands, 19 marks | CC BY 4.0 (Google) | `stickers/noto-animated-stickers/generate.py` |
-| `tqk2811-animated-stickers` | 24 animated stickers drawn here (animated WebP, 512x512): labels, marks, arrows, highlights and bubbles | MIT (original work) | `stickers/tqk2811-animated-stickers/generate.py` |
+| `tqk2811-animated-stickers` | 26 animated stickers drawn here (animated WebP, 512x512; two full-screen camcorder frames 1080x1920 and 1920x1080): labels, marks, arrows, highlights, bubbles and frames | MIT (original work) | `stickers/tqk2811-animated-stickers/generate.py` |
 
 Each sticker is its own pack, `sticker-packs/<collection>-<id>.zip`, and `sticker-packs.zip` holds the
 packs of every script run into the same output folder (see [One item per pack](#one-item-per-pack)). All
@@ -175,14 +175,14 @@ py -I stickers/tqk2811-stickers/generate.py -o dist-stickers [--images <folder t
 
 ### Animated labels and marks
 
-24 animated stickers drawn by `stickers/tqk2811-animated-stickers/generate.py` with Pillow, 512x512 with a
+26 animated stickers drawn by `stickers/tqk2811-animated-stickers/generate.py` with Pillow, 512x512 with a
 transparent background, 20 frames a second, each loop 1 to 3 seconds long and seamless (the last frame
 leads back to the first): `subscribe-click` (the button pulses, a cursor clicks it and it turns into
 Subscribed), `bell-ring`, `heart-beat`, `like-pop`, `arrow-right`, `arrow-left`, `arrow-up`,
 `arrow-down`, `finger-point`, `circle-draw` and `underline-draw` (drawn stroke by stroke),
 `sparkle-stars`, `firework`, `question-bounce`, `exclamation-bounce`, `bubble-wow`, `bubble-omg`,
-`countdown-3-2-1`, `loading-spinner`, `live-blink`, `new-shake`, `hot-shake`, `sale-shake` and
-`click-here`. The frames are stored as lossy animated WebP (quality 70, alpha 70, loop forever): 60 to
+`countdown-3-2-1`, `loading-spinner`, `live-blink`, `new-shake`, `hot-shake`, `sale-shake`,
+`click-here`, and the full-screen `camcorder-rec-9x16` and `camcorder-rec-16x9` (1080x1920 and 1920x1080, a blinking red REC dot, 2 frames of half a second). The frames are stored as lossy animated WebP (quality 70, alpha 70, loop forever): 60 to
 290 KB a sticker, about 4 MB for the zip. The words use Aileron Regular, the CC0 font built into Pillow.
 The zip is the same byte for byte with the same Pillow and libwebp.
 
@@ -310,6 +310,25 @@ are in [plugins/audio](plugins/audio/README.md). `shell-shock.wasm` is rebuilt w
 
 The release tag is `audio-filters-v0.1.0`, holding `audio-filter-packs.zip`; the editor's
 `scripts/setup-debug-packages.ps1` installs it.
+
+## Template packs
+
+A template (`"type": "template"`) is a project whose clips are numbered slots the user fills with their own
+media, shipped with every pack it uses under `packages/` (see `docs/plans/spec-template-vi.md` of
+GpufxVideoEditor). Each template has its own folder `templates/<id>/` with a `generate.py` that writes the
+project, the manifest and `preview.webp`, and copies the packs from an installed packages root:
+
+```sh
+py -I templates/tqk2811-template-vlog-camcorder/generate.py -o dist-templates --packages <GpufxVideoEditor>/target/debug/packages [--folder]
+```
+
+It writes `dist-templates/<id>.zip.gpufxpack` (and with `--folder` the unpacked folder, for "Install from
+folder"). A pack missing from every `--packages` root is an error, except the REC sticker, which is built
+with its own script (about two minutes, since it draws all the animated stickers).
+
+| Template | Slots | Packs |
+|----------|-------|-------|
+| `tqk2811-template-vlog-camcorder` (Camcorder vlog, 9:16, 15 s) | 6 media (1, 2, 3 and 5 also fill the opening collage), 1 music | `sparkles`, `zoom-in`, `shake`, `mirror`, `tilt-slide`, `tilt-fill`, `camera-shake`, `zoom-transition`, the camcorder REC sticker (9:16), `avs-music-kids_playful` |
 
 ## Translations
 
