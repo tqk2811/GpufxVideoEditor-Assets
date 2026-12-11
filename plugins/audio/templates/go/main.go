@@ -34,13 +34,13 @@ var arenaUsed uintptr
 var channels int32 = 2
 var gain float32 = 1
 
-//go:wasmexport gpufx_abi_version
+//export gpufx_abi_version
 func abiVersion() int32 { return 1 }
 
-//go:wasmexport gpufx_param_count
+//export gpufx_param_count
 func paramCount() int32 { return int32(len(params)) }
 
-//go:wasmexport gpufx_param_info
+//export gpufx_param_info
 func paramInfoAt(index int32, out uint32) int32 {
 	if index < 0 || int(index) >= len(params) {
 		return 1
@@ -53,7 +53,7 @@ func paramInfoAt(index int32, out uint32) int32 {
 	return 0
 }
 
-//go:wasmexport gpufx_alloc
+//export gpufx_alloc
 func alloc(bytes int32) uint32 {
 	used := (arenaUsed + 15) &^ 15
 	if bytes < 0 || uintptr(bytes) > arenaSize-used {
@@ -63,7 +63,7 @@ func alloc(bytes int32) uint32 {
 	return uint32(uintptr(unsafe.Pointer(&arena[used])))
 }
 
-//go:wasmexport gpufx_init
+//export gpufx_init
 func initPlugin(sampleRate, channelCount, maxFrames int32, values uint32) int32 {
 	if sampleRate <= 0 || channelCount <= 0 || maxFrames <= 0 {
 		return 1
@@ -74,12 +74,12 @@ func initPlugin(sampleRate, channelCount, maxFrames int32, values uint32) int32 
 	return 0
 }
 
-//go:wasmexport gpufx_reset
+//export gpufx_reset
 func reset() {
 	// A gain keeps no state.
 }
 
-//go:wasmexport gpufx_process
+//export gpufx_process
 func process(in, out uint32, frames int32, clipFrame int64) int32 {
 	count := int(frames * channels)
 	src := unsafe.Slice((*float32)(unsafe.Pointer(uintptr(in))), count)

@@ -1,4 +1,4 @@
-# Build gain.wasm with TinyGo 0.34 or later. wasm-unknown: no WASI.
+# Build gain.wasm with TinyGo 0.41 (Go 1.19-1.26 and binaryen wasm-opt, see README.md). wasm-unknown: no WASI.
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 New-Item -ItemType Directory -Force build | Out-Null

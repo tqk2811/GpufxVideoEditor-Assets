@@ -3,4 +3,4 @@
 set -e
 cd "$(dirname "$0")"
 mkdir -p build
-zig build-exe gain.zig -target wasm32-freestanding -fno-entry -rdynamic -O ReleaseFast -femit-bin=build/gain.wasm
+zig build-exe gain.zig -target wasm32-freestanding -fno-entry -rdynamic -fstrip -O ReleaseFast -femit-bin=build/gain.wasm

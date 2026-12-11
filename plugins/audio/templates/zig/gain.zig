@@ -1,6 +1,6 @@
 //! gpufx audio filter plugin, ABI v1: a gain with one parameter.
 //! Samples are f32, interleaved (L, R, L, R...) for `channels` channels.
-//! Build: zig build-exe gain.zig -target wasm32-freestanding -fno-entry -rdynamic -O ReleaseFast
+//! Build: zig build-exe gain.zig -target wasm32-freestanding -fno-entry -rdynamic -fstrip -O ReleaseFast
 
 /// Parameter description written by gpufx_param_info (44 bytes).
 const ParamInfo = extern struct {
@@ -34,7 +34,7 @@ export fn gpufx_param_count() i32 {
 export fn gpufx_param_info(index: i32, out: *align(1) ParamInfo) i32 {
     if (index < 0 or index >= params.len) return 1;
     const p = params[@intCast(index)];
-    var info = ParamInfo{ .id = [_]u8{0} ** 32, .min = p.min, .max = p.max, .default = p.default };
+    var info = ParamInfo{ .id = @splat(0), .min = p.min, .max = p.max, .default = p.default };
     @memcpy(info.id[0..p.id.len], p.id);
     out.* = info;
     return 0;
