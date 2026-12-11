@@ -4,6 +4,14 @@ An audio filter pack can carry its own sound processing as a WebAssembly module:
 the item's `chain`, for example `{"kind": "wasm", "module": "shell-shock.wasm", "params": {"ring_hz": 4500}}`.
 The module sits in the pack's `wasm/` folder and the editor runs it with wasmtime.
 
+The stage must also list every parameter of the module in `controls`, for the editor's inspector:
+`[{"id": "ring_hz", "label": "shell_shock.ring_hz", "min": 3000, "max": 6000, "default": 4500, "step": 10, "unit": "Hz"}, ...]`.
+Ids, `min`, `max` and `default` must be exactly those of `gpufx_param_info` (the editor refuses the
+pack otherwise), and `params` may only set ids of `controls`. `label` is a key of `params` in the
+collection's `i18n/<code>.json` (`i18n/en.json` is required). A plugin that fails in the editor
+(cannot start, traps, runs out of fuel, writes a sample that is not finite) is not skipped: its clips
+play silence, the user sees the error and must remove the filter before exporting.
+
 | Folder | What |
 |---|---|
 | `templates/<language>/` | A minimal plugin (a gain with one parameter) and its build command, for AssemblyScript, Rust, C (clang), Zig and Go (TinyGo) |

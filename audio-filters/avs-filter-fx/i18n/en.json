@@ -1,0 +1,14 @@
+{
+  "params": {
+    "shell_shock.ring_hz": {"label": "Ringing pitch"},
+    "shell_shock.ring_db": {"label": "Ringing level"},
+    "shell_shock.attack_s": {"label": "Hit time"},
+    "shell_shock.hold_s": {"label": "Hold"},
+    "shell_shock.recover_s": {"label": "Recovery time"},
+    "shell_shock.depth": {"label": "Depth"},
+    "shell_shock.cutoff_hz": {"label": "Muffled cut-off"},
+    "shell_shock.duck_db": {"label": "Duck level"},
+    "shell_shock.echo": {"label": "Echo"},
+    "shell_shock.slow": {"label": "Slow-down"}
+  }
+}

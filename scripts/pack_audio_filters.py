@@ -20,7 +20,14 @@ fields only, safe ids, pitch within -12..12, at most 16 stages, and each stage k
 and ranges.
 
 A `wasm` stage runs a WebAssembly plugin (ABI v1, see plugins/audio/README.md):
-{"kind": "wasm", "module": "<file>.wasm", "params": {"<id>": number}}. The module must exist in
+{"kind": "wasm", "module": "<file>.wasm", "params": {"<id>": number}, "controls": [...]}.
+`controls` lists every parameter the module declares, each {"id", "label", "min", "max", "default",
+"step"?, "unit"?}, with the module's ids, ranges and defaults (the editor checks them against the
+module's gpufx_param_info and refuses the pack on a mismatch); `params` may only set ids of
+`controls`, within their ranges, and a control id is used by one wasm stage of an item only.
+`label` is a key of `params` in the collection's i18n/<code>.json; i18n/en.json must have it (the
+editor shows the id without one). Each item's pack keeps the `params` entries of its labels. The
+module must exist in
 audio-filters/<collection>/wasm/ (at most 8 MiB); the pack of an item holds the modules its chain
 names, at wasm/<file>.wasm. Those files are build products, committed so the packs build without the
 plugin tool chains; each plugin's README says how to build it again (see plugins/audio/).
@@ -74,6 +81,8 @@ WASM_FOLDER = "wasm"
 MAX_WASM_BYTES = 8 << 20
 SAFE_MODULE = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9._-]*\.wasm$")
 SAFE_PARAM = re.compile(r"^[a-z0-9_]{1,32}$")
+MAX_WASM_PARAMS = 64
+ENGLISH = "en"
 
 
 def fail(message):
@@ -95,17 +104,78 @@ def check_fields(where, obj, required, optional=()):
             fail(f"{where} has the unknown field '{name}'")
 
 
+def check_control(where, control):
+    check_fields(f"{where} control", control, ("id", "label", "min", "max", "default"), ("step", "unit"))
+    cid = control["id"]
+    if not isinstance(cid, str) or not SAFE_PARAM.match(cid):
+        fail(f"{where}: control id {cid!r} must be [a-z0-9_], at most 32 bytes")
+    if not isinstance(control["label"], str) or not control["label"].strip():
+        fail(f"{where}: control {cid!r} needs a label key")
+    low, high, default = control["min"], control["max"], control["default"]
+    if not (finite(low) and finite(high) and finite(default) and low <= default <= high):
+        fail(f"{where}: control {cid!r} needs finite min <= default <= max")
+    if "step" in control and not (finite(control["step"]) and control["step"] > 0):
+        fail(f"{where}: the step of control {cid!r} must be above 0")
+    if "unit" in control and not (isinstance(control["unit"], str) and control["unit"].strip()):
+        fail(f"{where}: the unit of control {cid!r} must be a non-empty string")
+
+
 def check_wasm_stage(where, stage):
-    check_fields(f"{where} (wasm)", stage, ("kind", "module"), ("params",))
+    check_fields(f"{where} (wasm)", stage, ("kind", "module"), ("params", "controls"))
     module = stage["module"]
     if not isinstance(module, str) or not SAFE_MODULE.match(module):
         fail(f"{where} (wasm): module must be a file name ending in .wasm, not {module!r}")
+    controls = stage.get("controls", [])
+    if not isinstance(controls, list) or len(controls) > MAX_WASM_PARAMS:
+        fail(f"{where} (wasm): controls must be a list of at most {MAX_WASM_PARAMS} parameters")
+    by_id = {}
+    for control in controls:
+        check_control(f"{where} (wasm)", control)
+        if control["id"] in by_id:
+            fail(f"{where} (wasm): control {control['id']!r} is listed twice")
+        by_id[control["id"]] = control
     params = stage.get("params", {})
     if not isinstance(params, dict):
         fail(f"{where} (wasm): params must be an object")
     for name, value in params.items():
         if not SAFE_PARAM.match(name) or not finite(value):
             fail(f"{where} (wasm): param {name!r} must be a [a-z0-9_] id with a finite number")
+        # The preset's values are a subset of the controls, within their ranges.
+        if name not in by_id:
+            fail(f"{where} (wasm): param {name!r} is not in controls")
+        if not by_id[name]["min"] <= value <= by_id[name]["max"]:
+            fail(f"{where} (wasm): param {name!r} must be in {by_id[name]['min']}..{by_id[name]['max']}, not {value!r}")
+
+
+def wasm_controls(item):
+    """Every control of the item's wasm stages, in order."""
+    return [control for stage in item["chain"] if stage.get("kind") == "wasm" for control in stage.get("controls", [])]
+
+
+def check_labels(folder, item):
+    """Every control label of the item must be a key of `params` in i18n/en.json."""
+    path = folder / "i18n" / f"{ENGLISH}.json"
+    english = json.loads(path.read_text(encoding="utf-8")).get("params", {}) if path.is_file() else {}
+    for control in wasm_controls(item):
+        if not (english.get(control["label"]) or {}).get("label"):
+            fail(f"item '{item['id']}': the label key {control['label']!r} of control {control['id']!r} is not in i18n/{ENGLISH}.json params")
+
+
+def label_entries(folder, item, entries):
+    """Adds to the i18n entries of an item's pack the `params` texts of its control labels."""
+    keys = {control["label"] for control in wasm_controls(item)}
+    if not keys:
+        return entries
+    directory = folder / "i18n"
+    for path in sorted(directory.glob("*.json")) if directory.is_dir() else []:
+        params = {key: value for key, value in (json.loads(path.read_text(encoding="utf-8")).get("params") or {}).items() if key in keys}
+        if not params:
+            continue
+        name = f"i18n/{path.name}"
+        data = json.loads(entries[name]) if name in entries else {}
+        data["params"] = dict(sorted(params.items()))
+        entries[name] = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    return entries
 
 
 def wasm_modules(item):
@@ -161,6 +231,11 @@ def check_item(item):
         fail(f"{where}: chain must be a list of at most {MAX_STAGES} stages")
     for index, stage in enumerate(chain, 1):
         check_stage(f"{where} stage {index}", stage)
+    seen = set()
+    for control in wasm_controls(item):
+        if control["id"] in seen:
+            fail(f"{where}: control {control['id']!r} is declared by two wasm stages")
+        seen.add(control["id"])
 
 
 def check_manifest(manifest):
@@ -222,7 +297,7 @@ def write_zip(target, folder, manifest, collection_ids):
         "LICENSE.txt": (folder / "LICENSE.txt").read_text(encoding="utf-8"),
         "NOTICE.txt": (folder / "NOTICE.txt").read_text(encoding="utf-8"),
     }
-    entries.update(item_i18n_entries(folder, manifest["items"][0]["id"], collection_ids))
+    entries.update(label_entries(folder, manifest["items"][0], item_i18n_entries(folder, manifest["items"][0]["id"], collection_ids)))
     for module in wasm_modules(manifest["items"][0]):
         entries[f"{WASM_FOLDER}/{module}"] = (folder / WASM_FOLDER / module).read_bytes()
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -264,6 +339,7 @@ def main():
             ids.add(manifest["id"].lower())
             for module in wasm_modules(manifest["items"][0]):
                 check_wasm_file(folder, f"pack '{manifest['id']}'", module)
+            check_labels(folder, manifest["items"][0])
         if args.check:
             # The translations are checked against the items too.
             for item_id in item_ids:

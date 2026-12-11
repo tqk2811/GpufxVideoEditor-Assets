@@ -151,7 +151,20 @@
       "category": "Hearing",
       "tags": ["shell shock", "tinnitus", "ringing", "explosion", "blast", "stunned", "muffled"],
       "chain": [
-        {"kind": "wasm", "module": "shell-shock.wasm", "params": {"ring_hz": 4200, "ring_db": -16, "attack_s": 0.03, "hold_s": 2, "recover_s": 6, "depth": 1, "cutoff_hz": 250, "duck_db": -9, "echo": 0.4, "slow": 0.04}}
+        {"kind": "wasm", "module": "shell-shock.wasm",
+          "params": {"ring_hz": 4200, "ring_db": -16, "attack_s": 0.03, "hold_s": 2, "recover_s": 6, "depth": 1, "cutoff_hz": 250, "duck_db": -9, "echo": 0.4, "slow": 0.04},
+          "controls": [
+            {"id": "ring_hz", "label": "shell_shock.ring_hz", "min": 3000, "max": 6000, "default": 4500, "step": 10, "unit": "Hz"},
+            {"id": "ring_db", "label": "shell_shock.ring_db", "min": -96, "max": -6, "default": -18, "step": 0.5, "unit": "dB"},
+            {"id": "attack_s", "label": "shell_shock.attack_s", "min": 0.001, "max": 3, "default": 0.03, "step": 0.001, "unit": "s"},
+            {"id": "hold_s", "label": "shell_shock.hold_s", "min": 0, "max": 10, "default": 1.5, "step": 0.05, "unit": "s"},
+            {"id": "recover_s", "label": "shell_shock.recover_s", "min": 0, "max": 30, "default": 6, "step": 0.1, "unit": "s"},
+            {"id": "depth", "label": "shell_shock.depth", "min": 0, "max": 1, "default": 1, "step": 0.01},
+            {"id": "cutoff_hz", "label": "shell_shock.cutoff_hz", "min": 100, "max": 3000, "default": 300, "step": 10, "unit": "Hz"},
+            {"id": "duck_db", "label": "shell_shock.duck_db", "min": -30, "max": 0, "default": -9, "step": 0.5, "unit": "dB"},
+            {"id": "echo", "label": "shell_shock.echo", "min": 0, "max": 1, "default": 0.35, "step": 0.01},
+            {"id": "slow", "label": "shell_shock.slow", "min": 0, "max": 0.1, "default": 0.03, "step": 0.001}
+          ]}
       ]
     },
     {
@@ -161,7 +174,20 @@
       "category": "Hearing",
       "tags": ["shell shock", "tinnitus", "ringing", "explosion", "near miss", "muffled"],
       "chain": [
-        {"kind": "wasm", "module": "shell-shock.wasm", "params": {"ring_hz": 5200, "ring_db": -26, "attack_s": 0.02, "hold_s": 0.8, "recover_s": 3, "depth": 0.7, "cutoff_hz": 700, "duck_db": -5, "echo": 0.25, "slow": 0.015}}
+        {"kind": "wasm", "module": "shell-shock.wasm",
+          "params": {"ring_hz": 5200, "ring_db": -26, "attack_s": 0.02, "hold_s": 0.8, "recover_s": 3, "depth": 0.7, "cutoff_hz": 700, "duck_db": -5, "echo": 0.25, "slow": 0.015},
+          "controls": [
+            {"id": "ring_hz", "label": "shell_shock.ring_hz", "min": 3000, "max": 6000, "default": 4500, "step": 10, "unit": "Hz"},
+            {"id": "ring_db", "label": "shell_shock.ring_db", "min": -96, "max": -6, "default": -18, "step": 0.5, "unit": "dB"},
+            {"id": "attack_s", "label": "shell_shock.attack_s", "min": 0.001, "max": 3, "default": 0.03, "step": 0.001, "unit": "s"},
+            {"id": "hold_s", "label": "shell_shock.hold_s", "min": 0, "max": 10, "default": 1.5, "step": 0.05, "unit": "s"},
+            {"id": "recover_s", "label": "shell_shock.recover_s", "min": 0, "max": 30, "default": 6, "step": 0.1, "unit": "s"},
+            {"id": "depth", "label": "shell_shock.depth", "min": 0, "max": 1, "default": 1, "step": 0.01},
+            {"id": "cutoff_hz", "label": "shell_shock.cutoff_hz", "min": 100, "max": 3000, "default": 300, "step": 10, "unit": "Hz"},
+            {"id": "duck_db", "label": "shell_shock.duck_db", "min": -30, "max": 0, "default": -9, "step": 0.5, "unit": "dB"},
+            {"id": "echo", "label": "shell_shock.echo", "min": 0, "max": 1, "default": 0.35, "step": 0.01},
+            {"id": "slow", "label": "shell_shock.slow", "min": 0, "max": 0.1, "default": 0.03, "step": 0.001}
+          ]}
       ]
     },
     {
@@ -171,7 +197,20 @@
       "category": "Hearing",
       "tags": ["daze", "dizzy", "stunned", "drugged", "faint", "muffled"],
       "chain": [
-        {"kind": "wasm", "module": "shell-shock.wasm", "params": {"ring_db": -96, "attack_s": 1.5, "hold_s": 0, "recover_s": 0, "depth": 0.85, "cutoff_hz": 450, "duck_db": -6, "echo": 0.5, "slow": 0.02}}
+        {"kind": "wasm", "module": "shell-shock.wasm",
+          "params": {"ring_db": -96, "attack_s": 1.5, "hold_s": 0, "recover_s": 0, "depth": 0.85, "cutoff_hz": 450, "duck_db": -6, "echo": 0.5, "slow": 0.02},
+          "controls": [
+            {"id": "ring_hz", "label": "shell_shock.ring_hz", "min": 3000, "max": 6000, "default": 4500, "step": 10, "unit": "Hz"},
+            {"id": "ring_db", "label": "shell_shock.ring_db", "min": -96, "max": -6, "default": -18, "step": 0.5, "unit": "dB"},
+            {"id": "attack_s", "label": "shell_shock.attack_s", "min": 0.001, "max": 3, "default": 0.03, "step": 0.001, "unit": "s"},
+            {"id": "hold_s", "label": "shell_shock.hold_s", "min": 0, "max": 10, "default": 1.5, "step": 0.05, "unit": "s"},
+            {"id": "recover_s", "label": "shell_shock.recover_s", "min": 0, "max": 30, "default": 6, "step": 0.1, "unit": "s"},
+            {"id": "depth", "label": "shell_shock.depth", "min": 0, "max": 1, "default": 1, "step": 0.01},
+            {"id": "cutoff_hz", "label": "shell_shock.cutoff_hz", "min": 100, "max": 3000, "default": 300, "step": 10, "unit": "Hz"},
+            {"id": "duck_db", "label": "shell_shock.duck_db", "min": -30, "max": 0, "default": -9, "step": 0.5, "unit": "dB"},
+            {"id": "echo", "label": "shell_shock.echo", "min": 0, "max": 1, "default": 0.35, "step": 0.01},
+            {"id": "slow", "label": "shell_shock.slow", "min": 0, "max": 0.1, "default": 0.03, "step": 0.001}
+          ]}
       ]
     },
     {

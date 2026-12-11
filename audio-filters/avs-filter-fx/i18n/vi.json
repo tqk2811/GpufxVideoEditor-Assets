@@ -1,6 +1,18 @@
 {
   "name": "Bộ lọc: Hiệu ứng",
   "description": "Bộ lọc âm thanh cho thiết bị, không gian và nhân vật.",
+  "params": {
+    "shell_shock.ring_hz": {"label": "Cao độ tiếng rít"},
+    "shell_shock.ring_db": {"label": "Mức tiếng rít"},
+    "shell_shock.attack_s": {"label": "Thời gian sốc"},
+    "shell_shock.hold_s": {"label": "Giữ"},
+    "shell_shock.recover_s": {"label": "Thời gian hồi"},
+    "shell_shock.depth": {"label": "Độ sâu"},
+    "shell_shock.cutoff_hz": {"label": "Tần số cắt (đục)"},
+    "shell_shock.duck_db": {"label": "Mức chìm"},
+    "shell_shock.echo": {"label": "Vọng"},
+    "shell_shock.slow": {"label": "Chậm lại"}
+  },
   "items": {
     "telephone": {"name": "Điện thoại", "description": "Giọng qua đường điện thoại: dải tần hẹp, phần giữa hơi rè.", "category": "Thiết bị", "tags": ["điện thoại", "cuộc gọi", "rè"]},
     "radio": {"name": "Bộ đàm / Radio", "description": "Bộ đàm: dải mỏng, méo, có chút tiếng xì dưới giọng.", "category": "Thiết bị", "tags": ["bộ đàm", "radio", "cảnh sát", "quân đội"]},
