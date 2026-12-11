@@ -5,7 +5,8 @@
 Every frame is drawn by this script with Pillow (pip install pillow): simple shapes, icons and words in
 Aileron Regular, the font built into Pillow (ImageFont.load_default, CC0), made bold with a stroke.
 Nothing is copied from another project. Shapes are drawn at twice the size and scaled down for smooth
-edges. Each sticker is 512x512 with a transparent background, 20 frames a second, and loops: the frame
+edges. Each sticker is 512x512 with a transparent background (the full-screen camcorder frames are 1080x1920
+and 1920x1080, see FULL_SCREEN), 20 frames a second, and loops: the frame
 after the last one is the first one again. The frames are stored as a lossy animated WebP (quality 70, alpha 70) with
 loop 0 (forever); the editor loops it over the length of the clip.
 
@@ -145,13 +146,13 @@ def wave(t, cycles=1.0):
 # ---- drawing helpers (canvas pixels) ----
 
 def text(d, xy, words, size, fill, stroke=2, stroke_fill=None, anchor="mm"):
-    d.text(xy, words, font=font(size), fill=fill, anchor=anchor, stroke_width=u(stroke),
+    d.text(xy, words, font=font(size), fill=fill, anchor=anchor, stroke_width=round(u(stroke)),
            stroke_fill=stroke_fill or fill)
 
 
 def text_size(words, size, stroke=2):
     d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    box = d.textbbox((0, 0), words, font=font(size), stroke_width=u(stroke))
+    box = d.textbbox((0, 0), words, font=font(size), stroke_width=round(u(stroke)))
     return box[2] - box[0], box[3] - box[1]
 
 
@@ -593,6 +594,62 @@ def click_here():
     return frame, 1.2
 
 
+# ---- full-screen frames: own size, drawn at twice the size like the others ----
+
+def camcorder_rec(width, height):
+    """A camcorder viewfinder over the whole picture: four corner brackets, a battery at the top left and a
+    blinking red dot with REC at the top right. White with a thin dark edge, to read on light pictures.
+    Two frames of half a second (dot on, dot off), so the loop is one second. No running time counter: a
+    one-second loop cannot show it."""
+    k = min(width, height) / 1080
+    W, H = width * SS, height * SS
+    m = 0.06 * min(width, height)  # distance of the brackets from the edge
+    arm, thick = 110 * k, 7 * k
+    lx, ty = m + 52 * k, m + 52 * k  # icons sit inside the brackets
+    rx = width - m - 52 * k
+
+    def make(dot_on):
+        content = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(content)
+        for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):  # corner brackets
+            cx = m if sx > 0 else width - m
+            cy = m if sy > 0 else height - m
+            pts = [(cx + sx * arm, cy), (cx, cy), (cx, cy + sy * arm)]
+            d.line([(u(x), u(y)) for x, y in pts], fill=WHITE, width=round(u(thick)), joint="curve")
+            for x, y in (pts[0], pts[2]):
+                r = u(thick) / 2
+                d.ellipse((u(x) - r, u(y) - r, u(x) + r, u(y) + r), fill=WHITE)
+        # battery: outline, nub and 3 bars
+        bw, bh, bt = 92 * k, 46 * k, 6 * k
+        d.rounded_rectangle((u(lx), u(ty), u(lx + bw), u(ty + bh)), radius=u(9 * k), outline=WHITE, width=round(u(bt)))
+        d.rounded_rectangle((u(lx + bw + 3 * k), u(ty + bh * 0.3), u(lx + bw + 12 * k), u(ty + bh * 0.7)), radius=u(3 * k), fill=WHITE)
+        for i in range(3):
+            x0 = lx + bt + 6 * k + i * 22 * k
+            d.rectangle((u(x0), u(ty + bt + 6 * k), u(x0 + 16 * k), u(ty + bh - bt - 6 * k)), fill=WHITE)
+        # REC, right aligned, with the dot to its left
+        cy = ty + bh / 2
+        text(d, (u(rx), u(cy) + u(2 * k)), "REC", round(60 * k), WHITE, stroke=2 * k, anchor="rm")
+        if dot_on:
+            tw, _ = text_size("REC", round(60 * k), stroke=2 * k)
+            r = u(21 * k)
+            x = u(rx) - tw - u(22 * k) - r
+            d.ellipse((x - r, u(cy) - r, x + r, u(cy) + r), fill=RED)
+        # thin dark edge and a soft shadow, from the shape of everything drawn
+        edge = content.getchannel("A").filter(ImageFilter.MaxFilter(2 * round(3.5 * SS * k) + 1))
+        out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        shadow.putalpha(edge.point(lambda v: v * 90 // 255))
+        shadow = shadow.filter(ImageFilter.GaussianBlur(u(5 * k)))
+        out.alpha_composite(shadow, (0, round(u(3 * k))))
+        dark = Image.new("RGBA", (W, H), (20, 20, 26, 255))
+        dark.putalpha(edge.point(lambda v: v * 215 // 255))
+        out.alpha_composite(dark)
+        out.alpha_composite(content)
+        return out.resize((width, height), Image.LANCZOS)
+    on, off = make(True), make(False)
+    return (lambda t: on if t < 0.5 else off), 1.0
+
+
 # id, name, category, tags, builder
 STICKERS = [
     ("subscribe-click", "Subscribe click", "Labels", ["subscribe", "button", "cursor", "click", "youtube"], subscribe_click),
@@ -619,18 +676,28 @@ STICKERS = [
     ("hot-shake", "Hot shake", "Labels", ["hot", "badge", "shake", "fire"], lambda: label_shake("HOT", ORANGE, 16)),
     ("sale-shake", "Sale shake", "Labels", ["sale", "badge", "shake", "discount"], lambda: label_shake("SALE", RED, 18)),
     ("click-here", "Click here", "Labels", ["click", "here", "cursor", "button"], click_here),
+    ("camcorder-rec-9x16", "Camcorder REC frame (9:16)", "Frames", ["camcorder", "rec", "record", "frame", "viewfinder", "vertical"],
+     lambda: camcorder_rec(1080, 1920)),
+    ("camcorder-rec-16x9", "Camcorder REC frame (16:9)", "Frames", ["camcorder", "rec", "record", "frame", "viewfinder", "horizontal"],
+     lambda: camcorder_rec(1920, 1080)),
 ]
 
+# Full-screen stickers: not 512x512. Their builders return frames that are already the final size, with
+# FULL_SCREEN_FPS frames a second.
+FULL_SCREEN = {"camcorder-rec-9x16", "camcorder-rec-16x9"}
+FULL_SCREEN_FPS = 2
 
-def frames_of(builder):
+
+def frames_of(builder, fps=FPS):
     fn, seconds = builder()
-    count = round(seconds * FPS)
-    return [finish(fn(i / count)) for i in range(count)]
+    count = round(seconds * fps)
+    frames = [fn(i / count) for i in range(count)]
+    return frames if fps != FPS else [finish(f) for f in frames]
 
 
-def webp_bytes(frames):
+def webp_bytes(frames, fps=FPS):
     buf = io.BytesIO()
-    frames[0].save(buf, "WEBP", save_all=True, append_images=frames[1:], duration=1000 // FPS, loop=0,
+    frames[0].save(buf, "WEBP", save_all=True, append_images=frames[1:], duration=1000 // fps, loop=0,
                    lossless=False, quality=QUALITY, alpha_quality=ALPHA_QUALITY, method=6,
                    minimize_size=True)
     return buf.getvalue()
@@ -651,7 +718,8 @@ def main():
     for sticker_id, name, category, tags, builder in STICKERS:
         if args.only and sticker_id != args.only:
             continue
-        data = webp_bytes(frames_of(builder))
+        fps = FULL_SCREEN_FPS if sticker_id in FULL_SCREEN else FPS
+        data = webp_bytes(frames_of(builder, fps), fps)
         item = {"id": sticker_id, "file": f"images/{sticker_id}.webp", "name": name, "tags": tags + ["animated"],
                 "category": category}
         items.append((item, data))

@@ -1,6 +1,6 @@
 {
   "name": "Sticker động: tqk2811",
-  "description": "Bộ 24 sticker động tự vẽ: nút đăng ký, chuông, mũi tên, nhấn mạnh và nhãn nhấp nháy.",
+  "description": "Bộ 26 sticker động tự vẽ: nút đăng ký, chuông, mũi tên, nhấn mạnh và nhãn nhấp nháy.",
   "tags": [
     "sticker động",
     "hoạt hình",
@@ -213,6 +213,28 @@
         "giảm giá",
         "sale",
         "rung"
+      ]
+    },
+    "camcorder-rec-9x16": {
+      "name": "Khung máy quay REC (9:16)",
+      "category": "Khung",
+      "tags": [
+        "máy quay",
+        "rec",
+        "ghi hình",
+        "khung ngắm",
+        "dọc"
+      ]
+    },
+    "camcorder-rec-16x9": {
+      "name": "Khung máy quay REC (16:9)",
+      "category": "Khung",
+      "tags": [
+        "máy quay",
+        "rec",
+        "ghi hình",
+        "khung ngắm",
+        "ngang"
       ]
     },
     "click-here": {

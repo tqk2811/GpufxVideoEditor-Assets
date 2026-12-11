@@ -78,7 +78,7 @@ when they share an output folder.
 | Bundle | Packs |
 |--------|-------|
 | `audio-packs.zip` | 339: 309 sounds in 15 categories, 30 music tracks |
-| `sticker-packs.zip` | 317: Fluent Emoji 107, Noto 120, tqk2811 20, animated Noto 46, animated tqk2811 24 |
+| `sticker-packs.zip` | 317: Fluent Emoji 107, Noto 120, tqk2811 20, animated Noto 46, animated tqk2811 26 |
 | `clip-animation-packs.zip` | 64: `avs-clip-animation` 7, `tqk2811-clip-animation` 57 |
 | `text-style-packs.zip` | 85: text styles 32, subtitle styles 53 |
 | `audio-filter-packs.zip` | 18: `avs-filter-mind` 8, `avs-filter-fx` 10 |
@@ -108,7 +108,7 @@ The licence and attribution of these packs are the MIT licence of AI Video Studi
 | `noto-stickers` | 120 Noto Emoji: 59 emotions, 29 arrows, 32 marks | Apache-2.0 (Google) | `stickers/noto-stickers/generate.py` |
 | `tqk2811-stickers` | 20 drawn here: 12 labels (Subscribe, Like, Share, Follow, Live, New, Sale...) and 8 frames and bubbles | MIT (original work) | `stickers/tqk2811-stickers/generate.py` |
 | `noto-animated-stickers` | 46 Animated Noto Emoji (animated WebP, 512x512): 20 emotions, 7 hands, 19 marks | CC BY 4.0 (Google) | `stickers/noto-animated-stickers/generate.py` |
-| `tqk2811-animated-stickers` | 24 animated stickers drawn here (animated WebP, 512x512): labels, marks, arrows, highlights and bubbles | MIT (original work) | `stickers/tqk2811-animated-stickers/generate.py` |
+| `tqk2811-animated-stickers` | 26 animated stickers drawn here (animated WebP, 512x512; two full-screen camcorder frames 1080x1920 and 1920x1080): labels, marks, arrows, highlights, bubbles and frames | MIT (original work) | `stickers/tqk2811-animated-stickers/generate.py` |
 
 Each sticker is its own pack, `sticker-packs/<collection>-<id>.zip`, and `sticker-packs.zip` holds the
 packs of every script run into the same output folder (see [One item per pack](#one-item-per-pack)). All
@@ -175,14 +175,14 @@ py -I stickers/tqk2811-stickers/generate.py -o dist-stickers [--images <folder t
 
 ### Animated labels and marks
 
-24 animated stickers drawn by `stickers/tqk2811-animated-stickers/generate.py` with Pillow, 512x512 with a
+26 animated stickers drawn by `stickers/tqk2811-animated-stickers/generate.py` with Pillow, 512x512 with a
 transparent background, 20 frames a second, each loop 1 to 3 seconds long and seamless (the last frame
 leads back to the first): `subscribe-click` (the button pulses, a cursor clicks it and it turns into
 Subscribed), `bell-ring`, `heart-beat`, `like-pop`, `arrow-right`, `arrow-left`, `arrow-up`,
 `arrow-down`, `finger-point`, `circle-draw` and `underline-draw` (drawn stroke by stroke),
 `sparkle-stars`, `firework`, `question-bounce`, `exclamation-bounce`, `bubble-wow`, `bubble-omg`,
-`countdown-3-2-1`, `loading-spinner`, `live-blink`, `new-shake`, `hot-shake`, `sale-shake` and
-`click-here`. The frames are stored as lossy animated WebP (quality 70, alpha 70, loop forever): 60 to
+`countdown-3-2-1`, `loading-spinner`, `live-blink`, `new-shake`, `hot-shake`, `sale-shake`,
+`click-here`, and the full-screen `camcorder-rec-9x16` and `camcorder-rec-16x9` (1080x1920 and 1920x1080, a blinking red REC dot, 2 frames of half a second). The frames are stored as lossy animated WebP (quality 70, alpha 70, loop forever): 60 to
 290 KB a sticker, about 4 MB for the zip. The words use Aileron Regular, the CC0 font built into Pillow.
 The zip is the same byte for byte with the same Pillow and libwebp.
 
