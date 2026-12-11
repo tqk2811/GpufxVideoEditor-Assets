@@ -304,6 +304,25 @@ purpose for the whispers.
 The release tag is `audio-filters-v0.1.0`, holding `audio-filter-packs.zip`; the editor's
 `scripts/setup-debug-packages.ps1` installs it.
 
+## Template packs
+
+A template (`"type": "template"`) is a project whose clips are numbered slots the user fills with their own
+media, shipped with every pack it uses under `packages/` (see `docs/plans/spec-template-vi.md` of
+GpufxVideoEditor). Each template has its own folder `templates/<id>/` with a `generate.py` that writes the
+project, the manifest and `preview.webp`, and copies the packs from an installed packages root:
+
+```sh
+py -I templates/tqk2811-template-vlog-camcorder/generate.py -o dist-templates --packages <GpufxVideoEditor>/target/debug/packages [--folder]
+```
+
+It writes `dist-templates/<id>.zip.gpufxpack` (and with `--folder` the unpacked folder, for "Install from
+folder"). A pack missing from every `--packages` root is an error, except the REC sticker, which is built
+with its own script (about two minutes, since it draws all the animated stickers).
+
+| Template | Slots | Packs |
+|----------|-------|-------|
+| `tqk2811-template-vlog-camcorder` (Camcorder vlog, 9:16, 15 s) | 6 media (1, 2, 3 and 5 also fill the opening collage), 1 music | `sparkles`, `zoom-in`, `shake`, `mirror`, `tilt-slide`, `tilt-fill`, `camera-shake`, `zoom-transition`, the camcorder REC sticker (9:16), `avs-music-kids_playful` |
+
 ## Translations
 
 A pack can carry translations in `i18n/<language>.json` at its root, next to `manifest.json` or `pack.json`;
