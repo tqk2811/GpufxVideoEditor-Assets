@@ -18,6 +18,12 @@ Before writing, the manifest is checked with the rules of the editor's strict re
 (crates/d3d12-backend/src/audio_filter_pack.rs and engine::audio_filter::check_filter_chain): known
 fields only, safe ids, pitch within -12..12, at most 16 stages, and each stage kind with its fields
 and ranges.
+
+A `wasm` stage runs a WebAssembly plugin (ABI v1, see plugins/audio/README.md):
+{"kind": "wasm", "module": "<file>.wasm", "params": {"<id>": number}}. The module must exist in
+audio-filters/<collection>/wasm/ (at most 8 MiB); the pack of an item holds the modules its chain
+names, at wasm/<file>.wasm. Those files are build products, committed so the packs build without the
+plugin tool chains; each plugin's README says how to build it again (see plugins/audio/).
 """
 
 import argparse
@@ -64,6 +70,10 @@ STAGES = {
     "stereo": ({"width": (0.0, 2.0)}, {}),
     "gain": ({"db": (-48.0, 24.0)}, {}),
 }
+WASM_FOLDER = "wasm"
+MAX_WASM_BYTES = 8 << 20
+SAFE_MODULE = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9._-]*\.wasm$")
+SAFE_PARAM = re.compile(r"^[a-z0-9_]{1,32}$")
 
 
 def fail(message):
@@ -85,7 +95,44 @@ def check_fields(where, obj, required, optional=()):
             fail(f"{where} has the unknown field '{name}'")
 
 
+def check_wasm_stage(where, stage):
+    check_fields(f"{where} (wasm)", stage, ("kind", "module"), ("params",))
+    module = stage["module"]
+    if not isinstance(module, str) or not SAFE_MODULE.match(module):
+        fail(f"{where} (wasm): module must be a file name ending in .wasm, not {module!r}")
+    params = stage.get("params", {})
+    if not isinstance(params, dict):
+        fail(f"{where} (wasm): params must be an object")
+    for name, value in params.items():
+        if not SAFE_PARAM.match(name) or not finite(value):
+            fail(f"{where} (wasm): param {name!r} must be a [a-z0-9_] id with a finite number")
+
+
+def wasm_modules(item):
+    """The module file names an item's chain names, in order, once each."""
+    names = []
+    for stage in item["chain"]:
+        if stage.get("kind") == "wasm" and stage["module"] not in names:
+            names.append(stage["module"])
+    return names
+
+
+def check_wasm_file(folder, where, module):
+    path = folder / WASM_FOLDER / module
+    if not path.is_file():
+        fail(f"{where}: the module {WASM_FOLDER}/{module} is missing")
+    data = path.read_bytes()
+    if data[:8] != b"\0asm\x01\0\0\0":
+        fail(f"{where}: {WASM_FOLDER}/{module} is not a WebAssembly module (version 1)")
+    if len(data) > MAX_WASM_BYTES:
+        fail(f"{where}: {WASM_FOLDER}/{module} is larger than {MAX_WASM_BYTES >> 20} MiB")
+    return data
+
+
 def check_stage(where, stage):
+    if isinstance(stage, dict) and stage.get("kind") == "wasm":
+        check_wasm_stage(where, stage)
+        return
     if not isinstance(stage, dict) or stage.get("kind") not in STAGES:
         fail(f"{where}: unknown stage kind {stage.get('kind') if isinstance(stage, dict) else stage!r}")
     required, optional = STAGES[stage["kind"]]
@@ -176,6 +223,8 @@ def write_zip(target, folder, manifest, collection_ids):
         "NOTICE.txt": (folder / "NOTICE.txt").read_text(encoding="utf-8"),
     }
     entries.update(item_i18n_entries(folder, manifest["items"][0]["id"], collection_ids))
+    for module in wasm_modules(manifest["items"][0]):
+        entries[f"{WASM_FOLDER}/{module}"] = (folder / WASM_FOLDER / module).read_bytes()
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_suffix(".zip.tmp")
     with zipfile.ZipFile(temporary, "w") as archive:
@@ -184,7 +233,10 @@ def write_zip(target, folder, manifest, collection_ids):
             info.create_system = 3
             info.external_attr = 0o644 << 16
             info.compress_type = zipfile.ZIP_DEFLATED
-            archive.writestr(info, entries[name].replace("\r\n", "\n").encode("utf-8"), compresslevel=9)
+            data = entries[name]
+            if isinstance(data, str):
+                data = data.replace("\r\n", "\n").encode("utf-8")
+            archive.writestr(info, data, compresslevel=9)
     temporary.replace(target)
 
 
@@ -210,6 +262,8 @@ def main():
             if manifest["id"].lower() in ids:
                 fail(f"the pack id '{manifest['id']}' is used twice")
             ids.add(manifest["id"].lower())
+            for module in wasm_modules(manifest["items"][0]):
+                check_wasm_file(folder, f"pack '{manifest['id']}'", module)
         if args.check:
             # The translations are checked against the items too.
             for item_id in item_ids:

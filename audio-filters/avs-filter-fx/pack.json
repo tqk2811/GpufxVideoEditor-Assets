@@ -145,34 +145,33 @@
       ]
     },
     {
-      "id": "ringing-ears",
-      "name": "Ringing Ears",
-      "description": "Ears ringing after a blast: dull, quiet, the highs gone, with a faint thin whine on top.",
+      "id": "shell-shock",
+      "name": "Shell Shock",
+      "description": "Stunned by a blast: a high whine in the ears, the world sunk, dull, echoing and a little slower, coming back over about six seconds.",
       "category": "Hearing",
-      "tags": ["tinnitus", "ringing", "ears", "explosion", "shock", "muffled"],
+      "tags": ["shell shock", "tinnitus", "ringing", "explosion", "blast", "stunned", "muffled"],
       "chain": [
-        {"kind": "low_pass", "hz": 900, "q": 0.8},
-        {"kind": "low_shelf", "hz": 200, "gain_db": 3},
-        {"kind": "whisper", "amount": 0.06},
-        {"kind": "peaking", "hz": 5200, "q": 14, "gain_db": 14},
-        {"kind": "stereo", "width": 0.5},
-        {"kind": "gain", "db": -8}
+        {"kind": "wasm", "module": "shell-shock.wasm", "params": {"ring_hz": 4200, "ring_db": -16, "attack_s": 0.03, "hold_s": 2, "recover_s": 6, "depth": 1, "cutoff_hz": 250, "duck_db": -9, "echo": 0.4, "slow": 0.04}}
       ]
     },
     {
-      "id": "ringing-ears-heavy",
-      "name": "Ringing Ears (Heavy)",
-      "description": "Deafened by a blast: a thick wall of muffled sound, almost no highs, a stronger whine and a dull echo.",
+      "id": "shell-shock-light",
+      "name": "Shell Shock (Light)",
+      "description": "A near miss: a faint thin whine and a dulled world, clear again after about three seconds.",
       "category": "Hearing",
-      "tags": ["tinnitus", "ringing", "deaf", "explosion", "shock", "muffled"],
+      "tags": ["shell shock", "tinnitus", "ringing", "explosion", "near miss", "muffled"],
       "chain": [
-        {"kind": "low_pass", "hz": 450, "q": 0.9},
-        {"kind": "low_shelf", "hz": 150, "gain_db": 4},
-        {"kind": "whisper", "amount": 0.1},
-        {"kind": "peaking", "hz": 4600, "q": 18, "gain_db": 20},
-        {"kind": "delay", "time_ms": 90, "feedback": 0.4, "mix": 0.25, "tone_hz": 600},
-        {"kind": "stereo", "width": 0.3},
-        {"kind": "gain", "db": -9}
+        {"kind": "wasm", "module": "shell-shock.wasm", "params": {"ring_hz": 5200, "ring_db": -26, "attack_s": 0.02, "hold_s": 0.8, "recover_s": 3, "depth": 0.7, "cutoff_hz": 700, "duck_db": -5, "echo": 0.25, "slow": 0.015}}
+      ]
+    },
+    {
+      "id": "daze",
+      "name": "Daze",
+      "description": "Dazed and drifting: the world slowly sinks, dull, echoing and a little slower, with no whine, and stays that way.",
+      "category": "Hearing",
+      "tags": ["daze", "dizzy", "stunned", "drugged", "faint", "muffled"],
+      "chain": [
+        {"kind": "wasm", "module": "shell-shock.wasm", "params": {"ring_db": -96, "attack_s": 1.5, "hold_s": 0, "recover_s": 0, "depth": 0.85, "cutoff_hz": 450, "duck_db": -6, "echo": 0.5, "slow": 0.02}}
       ]
     },
     {

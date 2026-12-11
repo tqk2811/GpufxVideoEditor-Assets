@@ -81,7 +81,7 @@ when they share an output folder.
 | `sticker-packs.zip` | 317: Fluent Emoji 107, Noto 120, tqk2811 20, animated Noto 46, animated tqk2811 24 |
 | `clip-animation-packs.zip` | 64: `avs-clip-animation` 7, `tqk2811-clip-animation` 57 |
 | `text-style-packs.zip` | 85: text styles 32, subtitle styles 53 |
-| `audio-filter-packs.zip` | 22: `avs-filter-mind` 8, `avs-filter-fx` 14 |
+| `audio-filter-packs.zip` | 23: `avs-filter-mind` 8, `avs-filter-fx` 15 |
 
 ## Audio packs
 
@@ -296,10 +296,17 @@ A stage is an object with a `kind`: `low_pass`, `high_pass`, `band_pass` (`hz` 2
 -12..12. The levels were balanced on a voiced test sound to within about 3 dB of the dry voice, quieter on
 purpose for the whispers.
 
+A `wasm` stage (`{"kind": "wasm", "module": "shell-shock.wasm", "params": {...}}`) runs a WebAssembly
+plugin from the collection's `wasm/` folder, which goes into the pack as `wasm/<module>`; `params` override
+the plugin's defaults. The modules are build products committed with the sources: the plugins, their
+build commands, templates for AssemblyScript, Rust, C, Zig and TinyGo, the ABI and a Node test harness
+are in [plugins/audio](plugins/audio/README.md). `shell-shock.wasm` is rebuilt with
+`npm ci && npm run build` in `plugins/audio/shell-shock` (pinned AssemblyScript, byte for byte the same).
+
 | Collection | Items | Licence |
 |------------|-------|---------|
 | `avs-filter-mind` | Inner Voice, Whispered Thought, Echoing Thought, Memory / Flashback, Dream, Telepathy, Conscience, Whisper Voice | MIT (original work) |
-| `avs-filter-fx` | Telephone, Radio / Walkie-Talkie, Megaphone, Cave, Hall / Stadium, Underwater, Small Room, Robot, Monster, Ghost, Ringing Ears, Ringing Ears (Heavy), Ears Underwater, Half Submerged | MIT (original work) |
+| `avs-filter-fx` | Telephone, Radio / Walkie-Talkie, Megaphone, Cave, Hall / Stadium, Underwater, Small Room, Robot, Monster, Ghost, Shell Shock, Shell Shock (Light), Daze, Ears Underwater, Half Submerged | MIT (original work) |
 
 The release tag is `audio-filters-v0.1.0`, holding `audio-filter-packs.zip`; the editor's
 `scripts/setup-debug-packages.ps1` installs it.

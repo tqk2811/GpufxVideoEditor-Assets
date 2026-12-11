@@ -12,8 +12,9 @@
     "robot": {"name": "Rô-bốt", "description": "Giọng máy kim loại: ring modulation qua một comb ngắn ngân.", "category": "Nhân vật", "tags": ["rô-bốt", "máy", "kim loại", "viễn tưởng"]},
     "monster": {"name": "Quái vật", "description": "Sinh vật khổng lồ: trầm hơn nhiều, nặng phần trầm và sần sùi.", "category": "Nhân vật", "tags": ["quái vật", "ác quỷ", "khổng lồ", "trầm"]},
     "ghost": {"name": "Hồn ma", "description": "Giọng ma quái: nhiều hơi, chập chờn, trải rộng trong reverb dài lạnh.", "category": "Nhân vật", "tags": ["hồn ma", "linh hồn", "kinh dị", "rùng rợn"]},
-    "ringing-ears": {"name": "Ù tai", "description": "Tai ù sau tiếng nổ: âm đục, nhỏ, mất bổng, có tiếng rít mảnh nhẹ phía trên.", "category": "Thính giác", "tags": ["ù tai", "tiếng nổ", "choáng", "bóp nghẹt"]},
-    "ringing-ears-heavy": {"name": "Ù tai (nặng)", "description": "Điếc đi sau tiếng nổ: âm nghẹt dày, gần như hết bổng, tiếng rít mạnh hơn và vọng đục.", "category": "Thính giác", "tags": ["ù tai", "điếc", "tiếng nổ", "choáng"]},
+    "shell-shock": {"name": "Sốc tiếng nổ", "description": "Choáng sau tiếng nổ: tai rít cao, xung quanh chìm, đục, vọng và hơi chậm lại, hồi dần trong khoảng sáu giây.", "category": "Thính giác", "tags": ["sốc", "ù tai", "tiếng rít", "tiếng nổ", "choáng", "bóp nghẹt"]},
+    "shell-shock-light": {"name": "Sốc tiếng nổ (nhẹ)", "description": "Suýt trúng: tiếng rít mảnh, xung quanh đục đi, rõ lại sau khoảng ba giây.", "category": "Thính giác", "tags": ["sốc", "ù tai", "tiếng rít", "tiếng nổ", "bóp nghẹt"]},
+    "daze": {"name": "Đờ đẫn", "description": "Choáng váng, lơ mơ: xung quanh chìm dần, đục, vọng và hơi chậm, không có tiếng rít, và cứ thế không hồi.", "category": "Thính giác", "tags": ["đờ đẫn", "choáng váng", "lơ mơ", "bóp nghẹt"]},
     "ears-underwater": {"name": "Tai trong nước", "description": "Nghe từ dưới mặt nước: cắt rất thấp, trầm cộng hưởng, dao động chậm và vọng đục.", "category": "Không gian", "tags": ["dưới nước", "lặn", "bơi", "bóp nghẹt"]},
     "half-submerged": {"name": "Nửa chìm nửa nổi", "description": "Tai ngang mặt nước: giọng nửa rõ nửa đục, chao nhẹ, hơi lõng bõng.", "category": "Không gian", "tags": ["dưới nước", "mặt nước", "bơi", "bể bơi"]}
   }
