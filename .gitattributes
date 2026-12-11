@@ -2,3 +2,4 @@
 *.png binary
 *.zip binary
 *.exr binary
+*.wasm binary

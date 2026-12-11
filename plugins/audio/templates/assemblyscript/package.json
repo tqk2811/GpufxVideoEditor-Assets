@@ -1,0 +1,13 @@
+{
+  "name": "gpufx-audio-plugin-gain-as",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template: a gpufx audio filter plugin (ABI v1) in AssemblyScript.",
+  "license": "MIT",
+  "scripts": {
+    "build": "asc assembly/index.ts -o build/gain.wasm -O3 --runtime stub --noAssert --converge"
+  },
+  "devDependencies": {
+    "assemblyscript": "^0.28.21"
+  }
+}
