@@ -1,0 +1,31 @@
+{
+  "name": "Hiệu ứng âm thanh: Sốc tâm lý",
+  "description": "Âm thanh cho cảnh sốc tâm lý kiểu phim: tim đập trầm, thở nặng, lặp mượt, tự tổng hợp bằng code.",
+  "tags": ["hiệu ứng âm thanh", "âm thanh", "sốc tâm lý", "phim"],
+  "items": {
+    "heartbeat_dark_60": {
+      "name": "Tim đập trầm 60 nhịp/phút",
+      "category": "Sốc tâm lý",
+      "tags": ["tim đập", "nhịp tim trầm", "sốc", "căng thẳng", "kinh dị", "heartbeat"],
+      "description": "Tim đập trầm, chậm, đều 60 nhịp/phút, lặp 10 giây: sợ hãi, nín thở, sững người"
+    },
+    "heartbeat_dark_accelerating": {
+      "name": "Tim đập trầm nhanh dần rồi chậm lại",
+      "category": "Sốc tâm lý",
+      "tags": ["tim đập", "tim đập nhanh dần", "hoảng loạn", "sốc", "kinh dị", "heartbeat"],
+      "description": "Tim đập trầm nhanh dần từ 60 lên khoảng 130 nhịp/phút rồi chậm lại, lặp 12 giây: hoảng loạn rồi lắng xuống"
+    },
+    "breath_heavy": {
+      "name": "Thở nặng",
+      "category": "Sốc tâm lý",
+      "tags": ["thở nặng", "hơi thở", "sợ hãi", "kiệt sức", "căng thẳng", "breathing"],
+      "description": "Hít-thở chậm, trầm và nặng, hai nhịp thở dài, lặp 10 giây: sợ hãi, kiệt sức, căng thẳng"
+    },
+    "heartbeat_breath_dark": {
+      "name": "Tim đập trầm và thở nặng",
+      "category": "Sốc tâm lý",
+      "tags": ["tim đập", "thở nặng", "sốc", "đóng băng", "kinh dị", "heartbeat"],
+      "description": "Tim đập trầm 60 nhịp/phút dưới tiếng thở nặng, lặp 10 giây: khoảnh khắc sững sờ, đóng băng"
+    }
+  }
+}
