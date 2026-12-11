@@ -61,11 +61,17 @@ SHOT_EFFECTS = {
     6: [("packages/gpufx/avs-effect/zoom-in", {"amp": 0.1, "duration": 1.8, "hold": True})],
 }
 # The opening collage, 0 to 2.5 s: (slot, appears at, x, y) of 3:4 cells 0.43 of the frame wide, in two
-# staggered columns. Each cell shows the start of the media of a later shot, cut to its box.
+# staggered columns. Each cell shows the start of the media of a later shot, cut to its box: the slot box
+# is the clip's place, and the editor cuts the media to it as the box moves.
 COLLAGE_END = 2.5
 CELL_WIDTH = 0.43
 CELL_ASPECT = 0.75
 COLLAGE = [(1, 0.0, 0.04, 0.04), (2, 0.2, 0.53, 0.16), (5, 0.4, 0.04, 0.45), (3, 0.6, 0.53, 0.60)]
+# As in the reference, the cells slide together into the middle column, then spread out again with the
+# two columns swapped: (gather starts, gathered, spread starts, spread), in seconds of the timeline.
+SWAP_TIMES = (0.7, 1.0, 1.2, 1.5)
+# Where each cell ends: the cell of the other column on the same row.
+SWAP_TO = {1: 2, 2: 1, 5: 3, 3: 5}
 # Starry background over everything below the REC frame: white glints plus a few pink ones.
 SPARKLES = [
     ("packages/gpufx/tqk2811-effect/sparkles", {"density": 0.4, "size": 1.0, "rate": 1.5, "follow": 0.0, "color": "#fff6d8", "seed": 1}),
@@ -113,6 +119,20 @@ def cell_height():
     return CELL_WIDTH * WIDTH / (CELL_ASPECT * HEIGHT)
 
 
+def swap_keyframes(index, appears, x, y):
+    """X and Y keyframes, in clip time, of the cell of slot `index` resting at (x, y): it slides into the
+    middle column, then out to the place of the cell of `SWAP_TO`."""
+    _, _, end_x, end_y = next(cell for cell in COLLAGE if cell[0] == SWAP_TO[index])
+    middle_x = (1.0 - CELL_WIDTH) / 2
+    gather, gathered, spread, spread_end = SWAP_TIMES
+    keys = {"x": [], "y": []}
+    for at, kx, ky in [(gather, x, y), (gathered, middle_x, (y + end_y) / 2), (spread, middle_x, (y + end_y) / 2),
+                       (spread_end, end_x, end_y)]:
+        for name, value in (("x", kx), ("y", ky)):
+            keys[name].append({"at": ticks(at - appears), "value": round(value, 6), "easing": "ease_in_out"})
+    return keys
+
+
 def build_project():
     main = {"clips": [], "transitions": []}
     for index, start, end in SHOTS:
@@ -127,7 +147,7 @@ def build_project():
         clip = media_clip(index, appears, COLLAGE_END, aspect=CELL_ASPECT)
         clip["placement"] = {"x": x, "y": y, "width": CELL_WIDTH}
         clip["animation"] = {"in": {"preset": "zoom", "duration": ticks(0.4)}}
-        clip["crop"] = {"x": x, "y": y, "width": CELL_WIDTH, "height": round(cell_height(), 6)}
+        clip["motion"] = {"keyframes": swap_keyframes(index, appears, x, y)}
         tracks.append({"clips": [clip], "transitions": []})
 
     adjustment = {"source": "adjustment:", "start": 0, "source_in": 0, "duration": ticks(DURATION),
